@@ -7,8 +7,12 @@
 <title>DIKA/OS — I build systems, not just interfaces</title>
 <meta name="description" content="Dika — systems builder. Software engineering, static systems and quality engineering, with case studies that show public evidence for every claim.">
 <link rel="canonical" href="https://dikapersonal.my.id/">
+<link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/">
+<link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/">
+<link rel="alternate" hreflang="x-default" href="https://dikapersonal.my.id/">
 <meta name="theme-color" content="#080D16">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="DIKA/OS">
 <meta property="og:title" content="DIKA/OS — I build systems, not just interfaces">
 <meta property="og:description" content="Dika — systems builder. Software engineering, static systems and quality engineering, with case studies that show public evidence for every claim.">
@@ -47,10 +51,13 @@
         <a href="/#about">ABOUT</a>
         <a href="/#contact">CONTACT</a>
     </nav>
-    <a class="btn ghost header-cta" href="/#terminal">TERMINAL <kbd>⌘K</kbd></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <a class="lang-switch" href="/id/" lang="id" hreflang="id" aria-label="Baca dalam Bahasa Indonesia">ID</a>
+      <a class="btn ghost header-cta" href="/#terminal">TERMINAL <kbd>⌘K</kbd></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -77,8 +84,8 @@
           </div>
 
           <div class="hero-meta">
-            <div><span>PUBLISHED BUILDS</span><strong>03</strong></div>
-            <div><span>LATEST SHIP</span><a href="/projects/rizzy/"><strong>RIZZY — Live</strong></a></div>
+            <div><span>PUBLISHED BUILDS</span><strong>04</strong></div>
+            <div><span>LATEST SHIP</span><a href="/projects/buka-ai/"><strong>Buka AI — Live</strong></a></div>
             <div><span>CORE STACK</span><strong>TS · REACT · NEXT</strong></div>
           </div>
         </div>
@@ -154,7 +161,7 @@
                 <div><dt>NAME</dt><dd>Dika</dd></div>
                 <div><dt>ROLE</dt><dd>Systems builder</dd></div>
                 <div><dt>FOCUS</dt><dd>Law × Technology</dd></div>
-                <div><dt>BUILD LOG</dt><dd>3 published</dd></div>
+                <div><dt>BUILD LOG</dt><dd>4 published</dd></div>
               </dl>
             </aside>
 
@@ -278,6 +285,16 @@
           <span class="status-chip" data-status="live">Live</span>
           <span class="project-index">01</span>
         </div>
+        <h3 data-vt="buka-ai"><a class="glitch" data-text="Buka AI" href="/projects/buka-ai/">Buka AI</a></h3>
+        <p>Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.</p>
+        <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">Node.js 22+</span><span class="tag">React 19</span></div>
+        <div class="project-foot"><span class="go">CASE STUDY</span><span class="go" aria-hidden="true">→</span></div>
+      </article>
+      <article class="project-card reveal">
+        <div class="project-top">
+          <span class="status-chip" data-status="live">Live</span>
+          <span class="project-index">02</span>
+        </div>
         <h3 data-vt="rizzy"><a class="glitch" data-text="RIZZY" href="/projects/rizzy/">RIZZY</a></h3>
         <p>Brand site and simulated ordering flow for a Chicken Katsu and Es Kelapa concept.</p>
         <div class="project-tags"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite 8</span></div>
@@ -286,7 +303,7 @@
       <article class="project-card reveal">
         <div class="project-top">
           <span class="status-chip" data-status="live">Live</span>
-          <span class="project-index">02</span>
+          <span class="project-index">03</span>
         </div>
         <h3 data-vt="kelapaku"><a class="glitch" data-text="KelapaKu" href="/projects/kelapaku/">KelapaKu</a></h3>
         <p>Single-page brand site explaining how coconuts become four product lines.</p>
@@ -296,7 +313,7 @@
       <article class="project-card reveal">
         <div class="project-top">
           <span class="status-chip" data-status="live">Live</span>
-          <span class="project-index">03</span>
+          <span class="project-index">04</span>
         </div>
         <h3 data-vt="forsha-7"><a class="glitch" data-text="FORSHA 7" href="/projects/forsha-7/">FORSHA 7</a></h3>
         <p>Class identity page for FORSHA 7, Bali Crystal College — one static file, no build step.</p>
@@ -375,7 +392,7 @@
       </div>
     </section>
 
-<script type="application/json" id="term-data">{"projects":[{"slug":"rizzy","name":"RIZZY","tagline":"Brand site and simulated ordering flow for a Chicken Katsu and Es Kelapa concept.","status":"live"},{"slug":"kelapaku","name":"KelapaKu","tagline":"Single-page brand site explaining how coconuts become four product lines.","status":"live"},{"slug":"forsha-7","name":"FORSHA 7","tagline":"Class identity page for FORSHA 7, Bali Crystal College — one static file, no build step.","status":"live"}],"stack":[{"group":"Languages","items":["TypeScript","JavaScript","Python","HTML","CSS"]},{"group":"Frameworks & runtime","items":["React","Next.js","Vite","Tailwind CSS","Node.js"]},{"group":"Tooling & quality","items":["Playwright","Vitest","axe-core","Git","GitHub Pages","Linux"]}],"site":{"email":"tautauajayang4@gmail.com","github":"https://github.com/forsha7class","instagram":"https://instagram.com/kwdkaa"}}</script>
+<script type="application/json" id="term-data">{"lang":"en","projects":[{"slug":"buka-ai","name":"Buka AI","tagline":"Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.","status":"live","statusLabel":"Live"},{"slug":"rizzy","name":"RIZZY","tagline":"Brand site and simulated ordering flow for a Chicken Katsu and Es Kelapa concept.","status":"live","statusLabel":"Live"},{"slug":"kelapaku","name":"KelapaKu","tagline":"Single-page brand site explaining how coconuts become four product lines.","status":"live","statusLabel":"Live"},{"slug":"forsha-7","name":"FORSHA 7","tagline":"Class identity page for FORSHA 7, Bali Crystal College — one static file, no build step.","status":"live","statusLabel":"Live"}],"stack":[{"group":"Languages","items":["TypeScript","JavaScript","Python","HTML","CSS"]},{"group":"Frameworks & runtime","items":["React","Next.js","Vite","Tailwind CSS","Node.js"]},{"group":"Tooling & quality","items":["Playwright","Vitest","axe-core","Git","GitHub Pages","Linux"]}],"site":{"email":"tautauajayang4@gmail.com","github":"https://github.com/forsha7class","instagram":"https://instagram.com/kwdkaa"}}</script>
 
 </main>
 <footer class="footer">

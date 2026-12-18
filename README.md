@@ -3,7 +3,7 @@
 Personal portfolio of Dika — a systems builder working where software engineering
 meets law and technology.
 
-Live: **https://dikapersonal.my.id**
+Live: **https://dikapersonal.my.id** (English) · **https://dikapersonal.my.id/id/** (Bahasa Indonesia)
 
 ## What this is
 
@@ -14,11 +14,15 @@ root so GitHub Pages can serve it directly.
 No framework, no bundler, no npm dependencies, no client-side router, no analytics.
 
 ```
-content/projects.json     single source of truth for every project
-content/profile.json      identity and bio used by the About section
+content/projects.json     single source of truth for every project (English + i18n.id)
+content/profile.json      identity and bio used by the About section (English)
+content/profile.id.json   identity and bio used by the About section (Indonesian)
 templates/layout.html     document shell (head, header, footer)
-src/index.html            homepage body
-src/projects/index.html   project directory body
+src/index.html            English homepage body
+src/index.id.html         Indonesian homepage body
+src/projects/index.html   English project directory body
+src/projects/index.id.html Indonesian project directory body
+id/                       generated Indonesian mirror (built, never edited)
 css/tokens.css            colour, type, spacing, motion tokens
 css/style.css             layout and components
 css/nav.css               mobile navigation
@@ -43,8 +47,8 @@ node build.mjs          # write output
 node build.mjs --check  # fail if committed output is stale
 ```
 
-Build output (committed, served by Pages): `index.html`, `projects/`,
-`sitemap.xml`, `robots.txt`, `404.html`, `css/view-transitions.css`.
+Build output (committed, served by Pages): `index.html`, `projects/`, `id/`,
+`id/projects/`, `sitemap.xml`, `robots.txt`, `404.html`, `css/view-transitions.css`.
 
 Never edit generated HTML by hand — it is overwritten. Every generated file starts
 with a marker comment. Edit `src/` or `content/projects.json` and rebuild.
@@ -104,6 +108,25 @@ or, to discard a release entirely:
 git reset --hard <known-good-tag> && git push --force-with-lease origin main
 ```
 
+## Languages
+
+The site ships in two languages with separate, statically rendered URLs:
+
+| Language | Home | Projects | Case study |
+|---|---|---|---|
+| English | `/` | `/projects/` | `/projects/<slug>/` |
+| Indonesian | `/id/` | `/id/projects/` | `/id/projects/<slug>/` |
+
+Every page has a language switch in the header, reciprocal `hreflang` alternates
+(`en`, `id`, `x-default`), its own canonical URL and `og:locale`. Both language
+versions are listed in `sitemap.xml` with `xhtml:link` alternates.
+
+Published projects must include an `i18n.id` block in `content/projects.json` with
+translated `tagline`, `category`, `summary`, `problem`, `solution`, `features`,
+`contribution`, `architecture`, evidence labels and figure captions/alt text. The
+build validates that block before rendering. The terminal (`js/terminal.js`) reads
+the document language and keeps its links and messages in sync.
+
 ## Publishing a project
 
 Only projects with public, verifiable evidence are published. A project is
@@ -115,6 +138,7 @@ build validation passes:
 - at least one `technologies` entry
 - at least one `evidence` link (a public URL someone can open)
 - at least two `features` that are actually implemented
+- a complete `i18n.id` translation block (see Languages above)
 
 Entries with `"visibility": "pending-review"` are validated but never rendered,
 never linked and never added to the sitemap. They are the holding area for work

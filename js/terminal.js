@@ -15,6 +15,12 @@
   var dataEl = document.getElementById("term-data");
   if (!form || !input || !log) return;
 
+  var LANG = document.documentElement.lang === "id" ? "id" : "en";
+  var PREFIX = LANG === "id" ? "/id" : "";
+  function t(en, id) {
+    return LANG === "id" ? id : en;
+  }
+
   var data = { projects: [], stack: [], site: {} };
   if (dataEl) {
     try {
@@ -85,55 +91,62 @@
   /* ---------- command handlers ---------- */
 
   function cmdHelp() {
-    addLine("Available commands:");
+    addLine(t("Available commands:", "Perintah yang tersedia:"));
     addTable([
-      ["help", "show this list"],
-      ["about", "who is behind DIKA/OS"],
-      ["projects", "list published builds"],
-      ["stack", "verified tools and platforms"],
-      ["contact", "approved contact channels"],
-      ["open <slug>", "open a project case study"],
-      ["clear", "clear the console"]
+      ["help", t("show this list", "tampilkan daftar ini")],
+      ["about", t("who is behind DIKA/OS", "siapa di balik DIKA/OS")],
+      ["projects", t("list published builds", "daftar karya yang terbit")],
+      ["stack", t("verified tools and platforms", "alat dan platform terverifikasi")],
+      ["contact", t("approved contact channels", "kanal kontak yang tersedia")],
+      ["open <slug>", t("open a project case study", "buka studi kasus proyek")],
+      ["clear", t("clear the console", "bersihkan konsol")]
     ]);
     addLine("");
-    addLine("Every command also has a regular link on the page.", "term-line--ok");
+    addLine(
+      t("Every command also has a regular link on the page.", "Setiap perintah juga punya tautan biasa di halaman."),
+      "term-line--ok"
+    );
   }
 
   function cmdAbout() {
-    addLine(
-      "DIKA/OS is the working portfolio of Dika — a systems builder working",
-      "term-line--value"
-    );
-    addLine("where software engineering meets law and technology.", "term-line--value");
-    addLine("Focus: interface engineering, static systems, and testable UI.");
+    if (LANG === "id") {
+      addLine("DIKA/OS adalah portofolio kerja Dika — pembangun sistem yang bekerja", "term-line--value");
+      addLine("di titik temu rekayasa perangkat lunak dan hukum.", "term-line--value");
+      addLine("Fokus: rekayasa antarmuka, sistem statis, dan UI yang bisa diuji.");
+    } else {
+      addLine("DIKA/OS is the working portfolio of Dika — a systems builder working", "term-line--value");
+      addLine("where software engineering meets law and technology.", "term-line--value");
+      addLine("Focus: interface engineering, static systems, and testable UI.");
+    }
     addLine("");
-    addLine("Read more", null, "/#about");
+    addLine(t("Read more", "Baca selengkapnya"), null, PREFIX + "/#about");
   }
 
   function cmdProjects() {
     if (!projects.length) {
-      addLine("No published builds yet.", "term-line--err");
+      addLine(t("No published builds yet.", "Belum ada karya yang terbit."), "term-line--err");
       return;
     }
 
-    addLine("Published builds (" + projects.length + "):");
+    addLine(t("Published builds (", "Karya yang terbit (") + projects.length + "):");
     projects.forEach(function (project, index) {
       var label =
-        (index + 1 < 10 ? "0" : "") + (index + 1) + "  " + project.name + " — " + project.status;
-      addLine(label + "  " + project.tagline, null, "/projects/" + project.slug + "/");
+        (index + 1 < 10 ? "0" : "") + (index + 1) + "  " + project.name + " — " +
+        (project.statusLabel || project.status);
+      addLine(label + "  " + project.tagline, null, PREFIX + "/projects/" + project.slug + "/");
     });
     addLine("");
-    addLine("Open one with: open <slug>", "term-line--ok");
+    addLine(t("Open one with: open <slug>", "Buka salah satu dengan: open <slug>"), "term-line--ok");
     addLine("Slugs: " + projects.map(function (p) { return p.slug; }).join(", "));
   }
 
   function cmdStack() {
     if (!Array.isArray(data.stack) || !data.stack.length) {
-      addLine("Stack data unavailable.", "term-line--err");
+      addLine(t("Stack data unavailable.", "Data stack tidak tersedia."), "term-line--err");
       return;
     }
 
-    addLine("Verified stack:");
+    addLine(t("Verified stack:", "Stack terverifikasi:"));
     data.stack.forEach(function (group) {
       addLine(group.group + ": " + group.items.join(", "));
     });
@@ -141,12 +154,15 @@
 
   function cmdContact() {
     var site = data.site || {};
-    addLine("Approved contact channels:");
+    addLine(t("Approved contact channels:", "Kanal kontak yang tersedia:"));
     if (site.email) addLine("email     " + site.email, null, "mailto:" + site.email);
     if (site.github) addLine("github    " + site.github, null, site.github);
     if (site.instagram) addLine("instagram " + site.instagram, null, site.instagram);
     addLine("");
-    addLine("No forms, no tracking — these are plain links.", "term-line--ok");
+    addLine(
+      t("No forms, no tracking — these are plain links.", "Tanpa formulir, tanpa pelacakan — ini tautan biasa."),
+      "term-line--ok"
+    );
   }
 
   function cmdClear() {
@@ -155,20 +171,20 @@
 
   function cmdOpen(argument) {
     if (!argument) {
-      addLine("Usage: open <slug>", "term-line--err");
+      addLine(t("Usage: open <slug>", "Pemakaian: open <slug>"), "term-line--err");
       addLine("Slugs: " + projects.map(function (p) { return p.slug; }).join(", "));
       return;
     }
 
     var slug = argument.toLowerCase();
     if (!bySlug[slug]) {
-      addLine("Project not published: " + slug, "term-line--err");
-      addLine("Try: " + projects.map(function (p) { return p.slug; }).join(", "));
+      addLine(t("Project not published: ", "Proyek belum terbit: ") + slug, "term-line--err");
+      addLine(t("Try: ", "Coba: ") + projects.map(function (p) { return p.slug; }).join(", "));
       return;
     }
 
-    addLine("Opening " + bySlug[slug].name + "…", "term-line--ok");
-    window.location.href = "/projects/" + slug + "/";
+    addLine(t("Opening ", "Membuka ") + bySlug[slug].name + "…", "term-line--ok");
+    window.location.href = PREFIX + "/projects/" + slug + "/";
   }
 
   var commands = {
@@ -194,7 +210,11 @@
     var argument = parts.slice(1).join(" ");
 
     if (!Object.prototype.hasOwnProperty.call(commands, name)) {
-      addLine('command not found: "' + name + '" — type "help" for available commands.', "term-line--err");
+      addLine(
+        t('command not found: "' + name + '" — type "help" for available commands.',
+          'perintah tidak ditemukan: "' + name + '" — ketik "help" untuk daftar perintah.'),
+        "term-line--err"
+      );
       return;
     }
 
@@ -263,8 +283,8 @@
   /* ---------- greeting ---------- */
 
   if (!hasGreeted) {
-    addLine("DIKA/OS shell — read-only navigation layer.", "term-line--ok");
-    addLine('Type "help" and press Enter. Nothing here touches a server.');
+    addLine(t("DIKA/OS shell — read-only navigation layer.", "Shell DIKA/OS — lapisan navigasi read-only."), "term-line--ok");
+    addLine(t('Type "help" and press Enter. Nothing here touches a server.', 'Ketik "help" lalu Enter. Tidak ada yang menyentuh server di sini.'));
     addLine("");
     hasGreeted = true;
   }

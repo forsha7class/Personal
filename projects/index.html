@@ -7,8 +7,12 @@
 <title>Projects — DIKA/OS</title>
 <meta name="description" content="Case studies for every published build: what is implemented, what is not, and how to verify it.">
 <link rel="canonical" href="https://dikapersonal.my.id/projects/">
+<link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/">
+<link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/">
+<link rel="alternate" hreflang="x-default" href="https://dikapersonal.my.id/projects/">
 <meta name="theme-color" content="#080D16">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="DIKA/OS">
 <meta property="og:title" content="Projects — DIKA/OS">
 <meta property="og:description" content="Case studies for every published build: what is implemented, what is not, and how to verify it.">
@@ -47,10 +51,13 @@
         <a href="/#about">ABOUT</a>
         <a href="/#contact">CONTACT</a>
     </nav>
-    <a class="btn ghost header-cta" href="/#terminal">TERMINAL <kbd>⌘K</kbd></a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <a class="lang-switch" href="/id/projects/" lang="id" hreflang="id" aria-label="Baca dalam Bahasa Indonesia">ID</a>
+      <a class="btn ghost header-cta" href="/#terminal">TERMINAL <kbd>⌘K</kbd></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -77,6 +84,16 @@
           <span class="status-chip" data-status="live">Live</span>
           <span class="project-index">01</span>
         </div>
+        <h3 data-vt="buka-ai"><a class="glitch" data-text="Buka AI" href="/projects/buka-ai/">Buka AI</a></h3>
+        <p>Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.</p>
+        <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">Node.js 22+</span><span class="tag">React 19</span></div>
+        <div class="project-foot"><span class="go">CASE STUDY</span><span class="go" aria-hidden="true">→</span></div>
+      </article>
+      <article class="project-card reveal">
+        <div class="project-top">
+          <span class="status-chip" data-status="live">Live</span>
+          <span class="project-index">02</span>
+        </div>
         <h3 data-vt="rizzy"><a class="glitch" data-text="RIZZY" href="/projects/rizzy/">RIZZY</a></h3>
         <p>Brand site and simulated ordering flow for a Chicken Katsu and Es Kelapa concept.</p>
         <div class="project-tags"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite 8</span></div>
@@ -85,7 +102,7 @@
       <article class="project-card reveal">
         <div class="project-top">
           <span class="status-chip" data-status="live">Live</span>
-          <span class="project-index">02</span>
+          <span class="project-index">03</span>
         </div>
         <h3 data-vt="kelapaku"><a class="glitch" data-text="KelapaKu" href="/projects/kelapaku/">KelapaKu</a></h3>
         <p>Single-page brand site explaining how coconuts become four product lines.</p>
@@ -95,7 +112,7 @@
       <article class="project-card reveal">
         <div class="project-top">
           <span class="status-chip" data-status="live">Live</span>
-          <span class="project-index">03</span>
+          <span class="project-index">04</span>
         </div>
         <h3 data-vt="forsha-7"><a class="glitch" data-text="FORSHA 7" href="/projects/forsha-7/">FORSHA 7</a></h3>
         <p>Class identity page for FORSHA 7, Bali Crystal College — one static file, no build step.</p>

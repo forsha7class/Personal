@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
 <meta name="theme-color" content="#080D16">
 <meta property="og:type" content="{{ogType}}">
+<meta property="og:locale" content="{{ogLocale}}">
 <meta property="og:site_name" content="{{siteName}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
@@ -32,7 +34,7 @@
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
 <div class="page-glow" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{skip}}</a>
 {{header}}
 <main id="main">
 {{body}}

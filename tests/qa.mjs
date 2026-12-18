@@ -52,7 +52,7 @@ function attr(html, pattern) {
 /* expected output                                                     */
 /* ------------------------------------------------------------------ */
 
-const PUBLISHED = ["rizzy", "kelapaku", "forsha-7"];
+const PUBLISHED = ["buka-ai", "rizzy", "kelapaku", "forsha-7"];
 const GLOBAL_FORBIDDEN = [
   "GUSTAVO",
   "Coconut ERP",
@@ -67,6 +67,9 @@ const pages = [
   "/",
   "/projects/",
   ...PUBLISHED.map((slug) => `/projects/${slug}/`),
+  "/id/",
+  "/id/projects/",
+  ...PUBLISHED.map((slug) => `/id/projects/${slug}/`),
   "/404.html"
 ];
 
@@ -112,11 +115,24 @@ for (const [path, html] of documents) {
     assert(/<link rel="canonical" href="https:\/\/dikapersonal\.my\.id/.test(html), "missing canonical");
     assert(/property="og:image"/.test(html), "missing og:image");
     assert(/name="twitter:card"/.test(html), "missing twitter card");
-    assert(/<html lang="en">/.test(html), "html lang is not en");
+    const expectedLang = path.startsWith("/id/") ? "id" : "en";
+    assert(
+      new RegExp(`<html lang="${expectedLang}">`).test(html),
+      `html lang is not ${expectedLang}`
+    );
+    assert(
+      /<link rel="alternate" hreflang="en" href="https:\/\/dikapersonal\.my\.id/.test(html),
+      "missing en hreflang alternate"
+    );
+    assert(
+      /<link rel="alternate" hreflang="id" href="https:\/\/dikapersonal\.my\.id/.test(html),
+      "missing id hreflang alternate"
+    );
+    assert(/class="lang-switch"/.test(html), "missing language switch");
 
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     assert(h1Count === 1, `expected exactly one h1, found ${h1Count}`);
-    return title.trim();
+    return `${title.trim()} [${expectedLang}]`;
   });
 }
 
@@ -237,10 +253,24 @@ await check("sitemap only lists published pages", async () => {
   }
   for (const slug of PUBLISHED) {
     assert(text.includes(`/projects/${slug}/`), `missing ${slug} in sitemap`);
+    assert(text.includes(`/id/projects/${slug}/`), `missing Indonesian ${slug} in sitemap`);
   }
+  assert(text.includes("https://dikapersonal.my.id/id/"), "missing Indonesian home in sitemap");
   const count = (text.match(/<url>/g) || []).length;
-  assert(count === PUBLISHED.length + 2, `expected ${PUBLISHED.length + 2} urls, found ${count}`);
+  const expected = (PUBLISHED.length + 2) * 2;
+  assert(count === expected, `expected ${expected} urls, found ${count}`);
   return `${count} urls`;
+});
+
+await check("Indonesian pages carry translated content", async () => {
+  const home = documents.get("/id/") || "";
+  assert(home.includes("Saya membangun sistem"), "Indonesian hero heading missing");
+  assert(home.includes("Karya yang terbit"), "Indonesian projects heading missing");
+  const study = documents.get("/id/projects/buka-ai/") || "";
+  assert(study.includes("Yang sudah diimplementasikan"), "Indonesian case-study section missing");
+  const projects = documents.get("/id/projects/") || "";
+  assert(projects.includes("Beranda"), "Indonesian breadcrumb missing");
+  return "translated";
 });
 
 await check("robots.txt points at the sitemap", async () => {
@@ -308,18 +338,24 @@ if (!playwright) {
         if (message.type() === "error") errors.push(message.text());
       });
 
-      await page.goto(BASE + "/", { waitUntil: "load" });
-      await page.waitForTimeout(250);
+      for (const route of ["/", "/id/"]) {
+        await page.goto(BASE + route, { waitUntil: "load" });
+        await page.waitForTimeout(250);
 
-      const metrics = await page.evaluate(() => ({
-        scroll: document.documentElement.scrollWidth,
-        client: document.documentElement.clientWidth
-      }));
+        const metrics = await page.evaluate(() => ({
+          scroll: document.documentElement.scrollWidth,
+          client: document.documentElement.clientWidth
+        }));
+
+        assert(
+          metrics.scroll <= metrics.client + 1,
+          `${route}: horizontal overflow ${metrics.scroll} > ${metrics.client}`
+        );
+        assert(errors.length === 0, `${route}: console errors: ${errors.join(" | ")}`);
+      }
 
       await context.close();
-      assert(metrics.scroll <= metrics.client + 1, `horizontal overflow ${metrics.scroll} > ${metrics.client}`);
-      assert(errors.length === 0, `console errors: ${errors.join(" | ")}`);
-      return `${metrics.scroll}px wide`;
+      return `${viewport.width}px wide`;
     });
   }
 
@@ -441,6 +477,25 @@ if (!playwright) {
     await page.fill("#term-input", "open rizzy");
     await page.press("#term-input", "Enter");
     await page.waitForURL("**/projects/rizzy/", { timeout: 5000 });
+
+    await context.close();
+    return page.url();
+  });
+
+  await check("Indonesian terminal opens the localized case study", async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(BASE + "/id/", { waitUntil: "load" });
+
+    await page.focus("#term-input");
+    await page.keyboard.type("help");
+    await page.keyboard.press("Enter");
+    const output = await page.textContent("[data-term-log]");
+    assert(output.includes("Perintah yang tersedia"), "Indonesian terminal help missing");
+
+    await page.fill("#term-input", "open buka-ai");
+    await page.press("#term-input", "Enter");
+    await page.waitForURL("**/id/projects/buka-ai/", { timeout: 5000 });
 
     await context.close();
     return page.url();

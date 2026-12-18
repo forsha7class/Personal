@@ -7,6 +7,8 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isId = document.documentElement.lang === "id";
+  var menuLabels = isId ? { open: "Buka menu", close: "Tutup menu" } : { open: "Open menu", close: "Close menu" };
 
   /* ---------- footer year ---------- */
   var yearEl = document.getElementById("year");
@@ -19,7 +21,7 @@
   function closeNav() {
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
+    toggle.setAttribute("aria-label", menuLabels.open);
     nav.classList.remove("open");
   }
 
@@ -27,7 +29,7 @@
     toggle.addEventListener("click", function () {
       var isOpen = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      toggle.setAttribute("aria-label", isOpen ? menuLabels.open : menuLabels.close);
       nav.classList.toggle("open", !isOpen);
 
       if (!isOpen) {

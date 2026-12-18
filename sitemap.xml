@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dikapersonal.my.id/</loc><priority>1.0</priority></url>
-  <url><loc>https://dikapersonal.my.id/projects/</loc><priority>0.9</priority></url>
-  <url><loc>https://dikapersonal.my.id/projects/rizzy/</loc><priority>0.8</priority></url>
-  <url><loc>https://dikapersonal.my.id/projects/kelapaku/</loc><priority>0.8</priority></url>
-  <url><loc>https://dikapersonal.my.id/projects/forsha-7/</loc><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://dikapersonal.my.id/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/"/><priority>1.0</priority></url>
+  <url><loc>https://dikapersonal.my.id/id/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/"/><priority>1.0</priority></url>
+  <url><loc>https://dikapersonal.my.id/projects/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/"/><priority>0.9</priority></url>
+  <url><loc>https://dikapersonal.my.id/id/projects/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/"/><priority>0.9</priority></url>
+  <url><loc>https://dikapersonal.my.id/projects/buka-ai/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/buka-ai/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/buka-ai/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/id/projects/buka-ai/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/buka-ai/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/buka-ai/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/projects/rizzy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/rizzy/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/rizzy/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/id/projects/rizzy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/rizzy/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/rizzy/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/projects/kelapaku/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/kelapaku/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/kelapaku/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/id/projects/kelapaku/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/kelapaku/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/kelapaku/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/projects/forsha-7/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/forsha-7/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/forsha-7/"/><priority>0.8</priority></url>
+  <url><loc>https://dikapersonal.my.id/id/projects/forsha-7/</loc><xhtml:link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/forsha-7/"/><xhtml:link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/forsha-7/"/><priority>0.8</priority></url>
 </urlset>

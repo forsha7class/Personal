@@ -11,18 +11,131 @@
   "stack": [
     {
       "group": "Languages",
-      "items": ["TypeScript", "JavaScript", "Python", "HTML", "CSS"]
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "HTML",
+        "CSS"
+      ]
     },
     {
       "group": "Frameworks & runtime",
-      "items": ["React", "Next.js", "Vite", "Tailwind CSS", "Node.js"]
+      "items": [
+        "React",
+        "Next.js",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js"
+      ]
     },
     {
       "group": "Tooling & quality",
-      "items": ["Playwright", "Vitest", "axe-core", "Git", "GitHub Pages", "Linux"]
+      "items": [
+        "Playwright",
+        "Vitest",
+        "axe-core",
+        "Git",
+        "GitHub Pages",
+        "Linux"
+      ]
     }
   ],
   "projects": [
+    {
+      "slug": "buka-ai",
+      "name": "Buka AI",
+      "tagline": "Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.",
+      "category": "Developer tool",
+      "status": "live",
+      "year": "2026",
+      "visibility": "published",
+      "featured": true,
+      "summary": "Buka is a terminal-native AI coding agent that reads and edits files, runs commands, searches code and keeps working until the task is done. It runs in your terminal against any OpenAI-compatible endpoint, or natively against Anthropic and Google Gemini — with no provider SDK, no daemon and no database.",
+      "problem": "Coding agents usually tie you to one provider, ship a heavy daemon or SDK, or leave the agent loop unproven. The goal was an agent that lives in the terminal, works with any OpenAI-compatible endpoint, and can be tested end to end.",
+      "solution": "A single Node.js CLI with a full-screen Ink TUI, seven permissioned tools, append-only JSONL session logs and persistent context compaction. Providers are reached directly over HTTP, and a scripted fake provider makes the agent loop deterministic under test.",
+      "features": [
+        "Full-screen TUI with its own scrollback, block cursor, keyboard navigation and a split-pane sidebar on terminals 100 columns or wider.",
+        "Seven tools with per-tool permissions: read, write, edit, glob, grep, list and bash.",
+        "Streaming text and reasoning blocks, syntax-highlighted code, inline unified diff previews and configurable themes.",
+        "Append-only JSONL session logs under ~/.local/share/buka-ai/sessions/, with resume (-c) and boundary-based context compaction (/compact).",
+        "Provider-agnostic: OpenAI-compatible endpoints (OpenAI, OpenRouter, Groq, Ollama, llama.cpp, vLLM, 9Router, custom) plus native Anthropic and Google Gemini adapters.",
+        "Command palette (Ctrl+P), slash completions, model picker, session switcher and message queueing while the agent works.",
+        "Exact-match edit tool: ambiguous edits fail with actionable guidance instead of corrupting a file.",
+        "One-command install script for macOS and Linux with uninstall support, MIT licensed."
+      ],
+      "contribution": "Public repository under Dika's GitHub account — 22 commits by a single author between 25 and 31 October 2026, covering the CLI, TUI, agent loop, provider adapters, seven tools, tests and installer.",
+      "architecture": "TypeScript on Node.js 22 or newer, with React 19 and Ink 8 for the full-screen terminal interface and Zod for schema validation. The agent loop in src/agent/ orchestrates a tool registry whose seven tools (read, write, edit, glob, grep, list, bash) run behind explicit permission modes. Provider adapters in src/provider/ cover OpenAI-compatible, Anthropic and Google Gemini endpoints, with native SSE decoding and usage accounting. Sessions are append-only JSONL files under ~/.local/share/buka-ai/sessions/, and /compact records a boundary instead of rewriting history. Config is resolved from JSONC, with API keys stored separately in 0600 files.",
+      "technologies": [
+        "TypeScript",
+        "Node.js 22+",
+        "React 19",
+        "Ink 8",
+        "Zod"
+      ],
+      "evidence": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/forsha7class/buka-ai"
+        }
+      ],
+      "figures": [],
+      "quality": [
+        "The README documents 245 unit and integration tests (npm test) that run without network access, covering text layout, the input editor, the reducer, diffs, highlighting, all seven tools against a real temporary filesystem, session storage, provider decoding and the agent loop.",
+        "35 end-to-end TUI checks (npm run test:smoke) run against a live provider.",
+        "A GitHub Actions workflow runs typechecking, the full suite and the build on Node 22 and Node 24, boots the compiled CLI, and exercises the installer and uninstaller.",
+        "Strict typechecking covers both source and tests (noUnusedLocals)."
+      ],
+      "limitations": [
+        "Markdown rendering is deliberately minimal: fenced code, headings, bullets, blockquotes and inline emphasis — no tables, links or nested lists.",
+        "The interface is keyboard-only; there is no mouse capture.",
+        "The sidebar requires at least 100 columns unless forced.",
+        "Syntax highlighting supports a fixed language set: JavaScript/TypeScript, JSON, Python, shell, YAML and diff.",
+        "Providers use API keys; browser/OAuth login flows are not implemented.",
+        "Images and PDFs are typed but not yet sent from the TUI into requests."
+      ],
+      "nextSteps": [],
+      "i18n": {
+        "id": {
+          "tagline": "Agen coding AI berbasis terminal — TUI layar penuh, pemakaian tool sungguhan, sesi yang bisa dilanjutkan.",
+          "category": "Alat pengembang",
+          "summary": "Buka adalah agen coding AI berbasis terminal yang membaca dan mengubah berkas, menjalankan perintah, mencari kode, dan terus bekerja sampai tugasnya selesai. Ia berjalan di terminal terhadap endpoint apa pun yang kompatibel OpenAI, atau secara native ke Anthropic dan Google Gemini — tanpa SDK provider, daemon, maupun basis data.",
+          "problem": "Agen coding biasanya mengikatmu ke satu provider, membawa daemon atau SDK yang berat, atau membiarkan agent loop-nya belum terbukti. Tujuannya adalah agen yang hidup di terminal, bekerja dengan endpoint kompatibel OpenAI mana pun, dan bisa diuji dari ujung ke ujung.",
+          "solution": "Satu CLI Node.js dengan TUI Ink layar penuh, tujuh tool berizin, log sesi JSONL append-only, dan kompaksi konteks persisten. Provider dihubungi langsung lewat HTTP, dan provider palsu berbasis skrip membuat agent loop deterministik saat diuji.",
+          "features": [
+            "TUI layar penuh dengan scrollback sendiri, block cursor, navigasi keyboard, dan sidebar split-pane pada terminal selebar 100 kolom atau lebih.",
+            "Tujuh tool dengan izin per tool: read, write, edit, glob, grep, list, dan bash.",
+            "Teks dan blok reasoning yang streaming, kode dengan syntax highlighting, pratinjau diff unified inline, serta tema yang bisa diatur.",
+            "Log sesi JSONL append-only di ~/.local/share/buka-ai/sessions/, dengan resume (-c) dan kompaksi konteks berbasis batas (/compact).",
+            "Bebas provider: endpoint kompatibel OpenAI (OpenAI, OpenRouter, Groq, Ollama, llama.cpp, vLLM, 9Router, custom) plus adapter native Anthropic dan Google Gemini.",
+            "Command palette (Ctrl+P), penyelesaian slash, pemilih model, pengalih sesi, dan antrean pesan saat agen bekerja.",
+            "Tool edit dengan pencocokan persis: edit yang ambigu gagal dengan panduan yang jelas, bukan merusak berkas.",
+            "Skrip instalasi satu perintah untuk macOS dan Linux dengan dukungan uninstall; berlisensi MIT."
+          ],
+          "contribution": "Repositori publik di akun GitHub Dika — 22 commit oleh satu penulis antara 25 dan 31 Oktober 2026, mencakup CLI, TUI, agent loop, adapter provider, tujuh tool, pengujian, dan installer.",
+          "architecture": "TypeScript di Node.js 22 atau lebih baru, dengan React 19 dan Ink 8 untuk antarmuka terminal layar penuh serta Zod untuk validasi skema. Agent loop di src/agent/ mengorkestrasi registri tool yang tujuh tool-nya (read, write, edit, glob, grep, list, bash) berjalan di balik mode izin eksplisit. Adapter provider di src/provider/ mencakup endpoint kompatibel OpenAI, Anthropic, dan Google Gemini, dengan dekode SSE native dan pencatatan penggunaan. Sesi disimpan sebagai berkas JSONL append-only di ~/.local/share/buka-ai/sessions/, dan /compact mencatat batas alih-alih menulis ulang riwayat. Konfigurasi dibaca dari JSONC, dengan kunci API disimpan terpisah dalam berkas 0600.",
+          "evidence": [
+            {
+              "label": "Kode sumber"
+            }
+          ],
+          "quality": [
+            "README mendokumentasikan 245 uji unit dan integrasi (npm test) yang berjalan tanpa jaringan, mencakup layout teks, editor input, reducer, diff, highlighting, ketujuh tool terhadap sistem berkas sementara sungguhan, penyimpanan sesi, dekode provider, dan agent loop.",
+            "35 pemeriksaan TUI end-to-end (npm run test:smoke) berjalan terhadap provider live.",
+            "Workflow GitHub Actions menjalankan typecheck, seluruh test suite, dan build di Node 22 dan Node 24, menjalankan CLI hasil kompilasi, serta menguji installer dan uninstaller.",
+            "Typecheck ketat mencakup sumber dan tes (noUnusedLocals)."
+          ],
+          "limitations": [
+            "Rendering Markdown sengaja minimal: fenced code, heading, bullet, blockquote, dan penekanan inline — tanpa tabel, tautan, atau daftar bersarang.",
+            "Antarmuka hanya keyboard; tidak ada mouse capture.",
+            "Sidebar butuh lebar minimal 100 kolom kecuali dipaksa.",
+            "Syntax highlighting mendukung set bahasa tetap: JavaScript/TypeScript, JSON, Python, shell, YAML, dan diff.",
+            "Provider memakai kunci API; alur login browser/OAuth belum diimplementasikan.",
+            "Gambar dan PDF sudah diketik tetapi belum dikirim dari TUI ke request."
+          ]
+        }
+      }
+    },
     {
       "slug": "rizzy",
       "name": "RIZZY",
@@ -47,7 +160,13 @@
       ],
       "contribution": "Public repository under Dika's GitHub account with a single-author history of 6 commits. Interface, state machine, pricing logic and demo configuration all live in one codebase.",
       "architecture": "React 19 built with Vite. Routing is a small hash router (src/lib/hash-router.ts), which lets the build run on GitHub Pages without rewrite rules. Order state is kept in src/state/OrderContext.tsx and never leaves memory. src/lib/demo-machine.ts is a pure state machine — idle → awaiting → submitted → verified → processing → completed, with underpaid and overpaid branches — while src/lib/pricing.ts owns the totals. Catalog and payment details are configuration in src/config/. There is no backend, database, authentication, payment gateway, analytics or external API.",
-      "technologies": ["React 19", "TypeScript", "Vite 8", "Tailwind CSS 4", "Motion for React"],
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Vite 8",
+        "Tailwind CSS 4",
+        "Motion for React"
+      ],
       "evidence": [
         {
           "label": "Live demo",
@@ -79,7 +198,55 @@
         "No backend, database or persistence; refreshing a deep link intentionally loses the order.",
         "No authentication, analytics or third-party integration."
       ],
-      "nextSteps": []
+      "nextSteps": [],
+      "i18n": {
+        "id": {
+          "tagline": "Situs merek dan alur pemesanan simulasi untuk konsep Chicken Katsu dan Es Kelapa.",
+          "category": "Pengalaman produk",
+          "summary": "RIZZY adalah presentasi merek statis yang dipadukan dengan alur pemesanan yang sepenuhnya disimulasikan. Pengunjung dapat menyusun pesanan, meninjaunya, lalu melewati pembayaran QRIS atau USDT palsu hingga status selesai — tanpa backend, tanpa basis data, dan tanpa uang yang berpindah.",
+          "problem": "Menampilkan pengalaman pemesanan biasanya butuh stack pembayaran yang berfungsi. Itu mahal untuk dibangun sebelum konsepnya tervalidasi, jadi demo harus menunjukkan seluruh perjalanan tanpa berpura-pura menjadi toko sungguhan.",
+          "solution": "Demo khusus browser yang mereproduksi alur pemesanan memakai state machine eksplisit. Pembayaran disimulasikan dan setiap layar menyatakan dengan jelas bahwa tidak ada pesanan atau pembayaran nyata yang terjadi.",
+          "features": [
+            "Halaman landing yang memperkenalkan merek dan konsep produk RIZZY.",
+            "Penyusun pesanan: pilih paket dan jumlah.",
+            "Ringkasan checkout yang diturunkan dari pesanan yang dipilih.",
+            "Layar pembayaran QRIS dan USDT simulasi, termasuk status kurang bayar dan lebih bayar yang eksplisit.",
+            "State machine demo yang deterministik — status tidak pernah maju sendiri dan tidak pernah diacak.",
+            "Routing hash (#/, #/order, #/checkout, #/payment) sehingga tidak perlu aturan rewrite server.",
+            "Empty state yang aman: me-refresh deep link kehilangan pesanan di memori secara sengaja, bukan gagal.",
+            "Kontrol reset yang mengembalikan demo ke keadaan idle."
+          ],
+          "contribution": "Repositori publik di akun GitHub Dika dengan riwayat satu penulis sebanyak 6 commit. Antarmuka, state machine, logika harga, dan konfigurasi demo semuanya berada dalam satu basis kode.",
+          "architecture": "React 19 yang dibangun dengan Vite. Routing berupa hash router kecil (src/lib/hash-router.ts), sehingga build bisa berjalan di GitHub Pages tanpa aturan rewrite. State pesanan disimpan di src/state/OrderContext.tsx dan tidak pernah meninggalkan memori. src/lib/demo-machine.ts adalah state machine murni — idle → awaiting → submitted → verified → processing → completed, dengan cabang underpaid dan overpaid — sementara src/lib/pricing.ts mengurus total. Katalog dan detail pembayaran adalah konfigurasi di src/config/. Tidak ada backend, basis data, autentikasi, payment gateway, analytics, atau API eksternal.",
+          "evidence": [
+            {
+              "label": "Demo langsung"
+            },
+            {
+              "label": "Kode sumber"
+            }
+          ],
+          "figures": [
+            {
+              "alt": "Halaman landing RIZZY yang ditampilkan pada lebar 1440 piksel",
+              "caption": "Halaman landing — presentasi merek pada 1440 px."
+            },
+            {
+              "alt": "Layar pembayaran simulasi RIZZY yang menampilkan transaksi QRIS tertunda",
+              "caption": "Langkah pembayaran simulasi — jelas ditandai sebagai demo."
+            }
+          ],
+          "quality": [
+            "Pengujian unit mencakup state machine demo, harga, pemformatan, dan konfigurasi katalog (23 kasus uji di sumber).",
+            "Playwright dengan axe-core dikonfigurasi untuk pengujian end-to-end dan aksesibilitas."
+          ],
+          "limitations": [
+            "Hanya demo — tidak ada pesanan yang diterima dan tidak ada pembayaran yang diproses.",
+            "Tanpa backend, basis data, atau persistensi; me-refresh deep link sengaja menghilangkan pesanan.",
+            "Tanpa autentikasi, analytics, atau integrasi pihak ketiga."
+          ]
+        }
+      }
     },
     {
       "slug": "kelapaku",
@@ -100,7 +267,13 @@
       ],
       "contribution": "Public repository under Dika's GitHub account (9 commits), from interface through static export configuration.",
       "architecture": "Next.js 15 with the App Router and output: \"export\", so the production build is a directory of static files rather than a running server. React 19 and Tailwind CSS 4 handle the interface, with Framer Motion for transitions.",
-      "technologies": ["Next.js 15", "React 19", "Tailwind CSS 4", "Framer Motion", "TypeScript"],
+      "technologies": [
+        "Next.js 15",
+        "React 19",
+        "Tailwind CSS 4",
+        "Framer Motion",
+        "TypeScript"
+      ],
       "evidence": [
         {
           "label": "Live site",
@@ -116,7 +289,34 @@
       "limitations": [
         "Static brand page: no ordering, inventory or account system lives in this repository."
       ],
-      "nextSteps": []
+      "nextSteps": [],
+      "i18n": {
+        "id": {
+          "tagline": "Situs merek satu halaman yang menjelaskan bagaimana kelapa diolah menjadi empat lini produk.",
+          "category": "Situs merek",
+          "summary": "KelapaKu adalah situs merek satu halaman yang menjelaskan bagaimana kelapa dari petani lokal diolah menjadi kelapa segar, kelapa kupas, kopra, dan arang tempurung.",
+          "problem": "Bisnis komoditas yang tersebar di beberapa lini produk butuh satu penjelasan jelas tentang rantai pasoknya — untuk pembeli, mitra, dan komunitas di sekitarnya.",
+          "solution": "Situs statis satu halaman yang dibangun dengan Next.js App Router dan diekspor menjadi berkas biasa, disajikan dari GitHub Pages di domain kustom.",
+          "features": [
+            "Satu halaman mencakup empat lini produk: kelapa segar, kelapa kupas, kopra, dan arang tempurung.",
+            "Static export — build menghasilkan berkas biasa tanpa runtime server.",
+            "Diterbitkan di GitHub Pages pada kelapaku.my.id."
+          ],
+          "contribution": "Repositori publik di akun GitHub Dika (9 commit), dari antarmuka hingga konfigurasi static export.",
+          "architecture": "Next.js 15 dengan App Router dan output: \"export\", sehingga build produksi berupa direktori berkas statis, bukan server yang berjalan. React 19 dan Tailwind CSS 4 menangani antarmuka, dengan Framer Motion untuk transisi.",
+          "evidence": [
+            {
+              "label": "Situs live"
+            },
+            {
+              "label": "Kode sumber"
+            }
+          ],
+          "limitations": [
+            "Halaman merek statis: tidak ada sistem pemesanan, inventaris, atau akun di repositori ini."
+          ]
+        }
+      }
     },
     {
       "slug": "forsha-7",
@@ -138,7 +338,12 @@
       ],
       "contribution": "Public repository under Dika's GitHub account (34 commits), including the data-driven rendering and the self-contained asset setup.",
       "architecture": "A static index.html served directly by GitHub Pages. A PEOPLE array holds one entry per person; the wall, gallery, search, profile view and closing formation are all derived from it at runtime. Vendor assets (GSAP, Outfit) are stored in the repository so the page has no external dependencies.",
-      "technologies": ["HTML", "CSS", "Vanilla JavaScript", "GSAP"],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "Vanilla JavaScript",
+        "GSAP"
+      ],
       "evidence": [
         {
           "label": "Live site",
@@ -154,7 +359,35 @@
       "limitations": [
         "Adding a member means editing the PEOPLE array by hand in the HTML file."
       ],
-      "nextSteps": []
+      "nextSteps": [],
+      "i18n": {
+        "id": {
+          "tagline": "Halaman identitas kelas FORSHA 7, Bali Crystal College — satu berkas statis, tanpa langkah build.",
+          "category": "Situs statis",
+          "summary": "Halaman identitas kelas yang mendaftar setiap anggota lengkap dengan foto dan peran, dirender sepenuhnya dari satu array data di dalam satu berkas HTML.",
+          "problem": "Halaman harus menampilkan setiap anggota secara konsisten — dinding, galeri, pencarian, dan profil — sekaligus tetap cukup sederhana untuk disunting siapa pun di kelas.",
+          "solution": "Satu index.html dan satu array PEOPLE. Setiap bagian dihasilkan dari array itu, jadi satu anggota cukup satu baris data, bukan lima salinan markup.",
+          "features": [
+            "Satu berkas HTML statis — tanpa framework, tanpa bundler, tanpa langkah build.",
+            "Semua anggota didefinisikan dalam satu array PEOPLE sebagai satu-satunya sumber data.",
+            "Dinding kelas, galeri, pencarian, profil, dan formasi penutup semuanya dirender dari array tersebut.",
+            "GSAP dan font Outfit di-vendor secara lokal, jadi halaman tidak melakukan permintaan pihak ketiga."
+          ],
+          "contribution": "Repositori publik di akun GitHub Dika (34 commit), termasuk rendering berbasis data dan penyiapan aset yang mandiri.",
+          "architecture": "index.html statis yang disajikan langsung oleh GitHub Pages. Array PEOPLE menyimpan satu entri per orang; dinding, galeri, pencarian, tampilan profil, dan formasi penutup diturunkan darinya saat runtime. Aset vendor (GSAP, Outfit) disimpan di repositori sehingga halaman tidak punya dependensi eksternal.",
+          "evidence": [
+            {
+              "label": "Situs live"
+            },
+            {
+              "label": "Kode sumber"
+            }
+          ],
+          "limitations": [
+            "Menambah anggota berarti menyunting array PEOPLE secara manual di berkas HTML."
+          ]
+        }
+      }
     },
     {
       "slug": "gustavo",
