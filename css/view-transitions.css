@@ -11,6 +11,14 @@
   view-transition-name: vt-kelapaku;
 }
 
+[data-vt="crystal-bar"] {
+  view-transition-name: vt-crystal-bar;
+}
+
 [data-vt="forsha-7"] {
   view-transition-name: vt-forsha-7;
+}
+
+[data-vt="valen"] {
+  view-transition-name: vt-valen;
 }

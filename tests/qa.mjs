@@ -52,7 +52,7 @@ function attr(html, pattern) {
 /* expected output                                                     */
 /* ------------------------------------------------------------------ */
 
-const PUBLISHED = ["buka-ai", "rizzy", "kelapaku", "forsha-7"];
+const PUBLISHED = ["buka-ai", "rizzy", "kelapaku", "crystal-bar", "forsha-7", "valen"];
 const GLOBAL_FORBIDDEN = [
   "GUSTAVO",
   "Coconut ERP",

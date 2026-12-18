@@ -283,7 +283,7 @@ function fill(template, values) {
 }
 
 function slugOrder(a, b) {
-  const order = ["buka-ai", "rizzy", "kelapaku", "forsha-7"];
+  const order = ["buka-ai", "rizzy", "kelapaku", "crystal-bar", "forsha-7", "valen"];
   const ai = order.indexOf(a.slug);
   const bi = order.indexOf(b.slug);
   return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
