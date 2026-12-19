@@ -411,6 +411,7 @@ function projectCard(project, index, lang) {
         <p>${esc(project.tagline)}</p>
         <div class="project-tags">${tags}</div>
         <div class="project-foot"><span class="go">${t.cardGo}</span><span class="go" aria-hidden="true">→</span></div>
+        <a class="project-card-hit" href="${withLang(lang, `/projects/${project.slug}/`)}" aria-hidden="true" tabindex="-1"></a>
       </article>`;
 }
 

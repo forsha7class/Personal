@@ -862,10 +862,16 @@ main,
   font-weight: 700;
 }
 
-.project-card h3 a::after {
-  content: "";
+.project-card-hit {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.project-card-hit:focus {
+  outline: none;
 }
 
 .project-card p {

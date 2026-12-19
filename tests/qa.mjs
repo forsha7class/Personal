@@ -501,6 +501,26 @@ if (!playwright) {
     return page.url();
   });
 
+  await check("clicking a project card opens its case study", async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(BASE + "/", { waitUntil: "load" });
+
+    const card = page.locator(".project-card").first();
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const box = await card.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForURL("**/projects/buka-ai/", { timeout: 5000 });
+
+    const lede = await page.textContent(".cs-lede");
+    const overview = await page.textContent(".cs-body");
+    await context.close();
+    assert(lede && lede.trim().length > 10, "case study lede missing");
+    assert(overview && overview.includes("Overview"), "case study overview missing");
+    return page.url();
+  });
+
   /* 404 page */
   await check("404 page renders with a way back", async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
