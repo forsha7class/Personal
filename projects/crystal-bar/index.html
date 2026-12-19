@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crystal Bar — DIKA/OS</title>
-<meta name="description" content="QR-based table ordering page for a bar in Bali — menu, cart, WhatsApp checkout and QRIS/USDT payment details.">
+<meta name="description" content="QR-based table ordering page for a bar in Bali, with menu, cart, WhatsApp checkout, and QRIS/USDT payment details.">
 <link rel="canonical" href="https://dikapersonal.my.id/projects/crystal-bar/">
 <link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/crystal-bar/">
 <link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/crystal-bar/">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="DIKA/OS">
 <meta property="og:title" content="Crystal Bar — DIKA/OS">
-<meta property="og:description" content="QR-based table ordering page for a bar in Bali — menu, cart, WhatsApp checkout and QRIS/USDT payment details.">
+<meta property="og:description" content="QR-based table ordering page for a bar in Bali, with menu, cart, WhatsApp checkout, and QRIS/USDT payment details.">
 <meta property="og:url" content="https://dikapersonal.my.id/projects/crystal-bar/">
 <meta property="og:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crystal Bar — DIKA/OS">
-<meta name="twitter:description" content="QR-based table ordering page for a bar in Bali — menu, cart, WhatsApp checkout and QRIS/USDT payment details.">
+<meta name="twitter:description" content="QR-based table ordering page for a bar in Bali, with menu, cart, WhatsApp checkout, and QRIS/USDT payment details.">
 <meta name="twitter:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
   <div class="container header-row">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-text"><b>DIKA/OS</b><small>SYSTEMS BUILDER</small></span>
+      <span class="brand-text"><b>DIKA/OS</b><small>SOFTWARE ENGINEER</small></span>
     </a>
     <nav class="nav" id="siteNav" aria-label="Primary navigation">
         <a href="/">HOME</a>
@@ -77,7 +77,7 @@
           <span>2026</span>
         </div>
         <h1 data-vt="crystal-bar">Crystal Bar</h1>
-        <p class="cs-lede">QR-based table ordering page for a bar in Bali — menu, cart, WhatsApp checkout and QRIS/USDT payment details.</p>
+        <p class="cs-lede">QR-based table ordering page for a bar in Bali, with menu, cart, WhatsApp checkout, and QRIS/USDT payment details.</p>
         <ul class="cs-facts">
           <li><span>Status</span><strong>Live</strong></li>
           <li><span>Category</span><strong>Ordering system</strong></li>
@@ -89,20 +89,20 @@
       <div class="cs-body">
       <section class="cs-section">
         <h2>Overview</h2>
-        <p>Crystal Bar is a static ordering page for the official bar of Bali Crystal College. Guests scan a QR code on their table, browse the menu and Valentine packages, build a cart, choose to pay by QRIS or USDT (TRC20), and send the order to the bar over WhatsApp.</p>
+        <p>Crystal Bar is a static ordering page for the official bar of Bali Crystal College. Guests scan a QR code at their table, browse the menu and Valentine packages, build a cart, choose QRIS or USDT (TRC20), and send the completed order to the bar via WhatsApp.</p>
       </section>
       <section class="cs-section">
-        <h2>Problem</h2>
-        <p>A small bar with ten tables needed a cheap ordering flow that works on any phone from a QR code, without running a server or a payment backend — while still showing the table number and order details to staff.</p>
+        <h2>Background</h2>
+        <p>A ten-table bar needed an inexpensive ordering flow that works from any phone via QR code, without a server or payment backend, while still passing the table number and order details to staff.</p>
       </section>
       <section class="cs-section">
         <h2>Approach</h2>
-        <p>One static site with a QR code per table. The cart lives in localStorage, the page reads the table number from the URL, converts USDT prices with a live CoinGecko rate and a fallback rate, and hands the complete order to WhatsApp. No backend, no accounts and no database.</p>
+        <p>A static site with one QR code per table. The cart is stored in localStorage, the table number is read from the URL, USDT prices are converted using a live CoinGecko rate with an offline fallback, and the completed order is sent to WhatsApp. No backend, accounts, or database.</p>
       </section>
       <section class="cs-section">
-        <h2>What is implemented</h2>
+        <h2>Implementation</h2>
         <ul>
-        <li>Ten printable table QR cards (tables 1–10); each opens the page with the table number pre-filled.</li>
+        <li>Ten printable table QR cards (tables 1-10); each opens the page with the table number pre-filled.</li>
         <li>Menu and Valentine packages rendered from one data file (js/menu-data.js).</li>
         <li>Cart persisted in localStorage and editable before checkout.</li>
         <li>QRIS and USDT (TRC20) payment options, with a CoinGecko tether/IDR rate and an offline fallback rate.</li>
@@ -112,8 +112,8 @@
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Contribution</h2>
-        <p>Public repository under Dika&#39;s GitHub account (9 commits between 29 November and 18 December 2026), covering the page structure, menu data, cart, payment section, bilingual copy and QR tooling.</p>
+        <h2>Role</h2>
+        <p>Solo project: 9 commits between 29 November and 18 December 2026, covering the page structure, menu data, cart, payment section, bilingual copy, and QR tooling.</p>
       </section>
       <section class="cs-section">
         <h2>Architecture and data flow</h2>
@@ -124,14 +124,14 @@
         <p><code>HTML</code> <code>CSS</code> <code>Vanilla JavaScript</code> <code>localStorage</code> <code>GitHub Pages</code> <code>Python</code></p>
       </section>
       <section class="cs-section">
-        <h2>Evidence</h2>
+        <h2>Links</h2>
         <div class="evidence-list">
           <a href="https://forsha7class.github.io/crystal-bar/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/forsha7class/crystal-bar" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="cs-section">
-        <h2>Known limitations</h2>
+        <h2>Limitations</h2>
         <ul>
         <li>No backend: orders are forwarded to the bar over WhatsApp; the site does not confirm or track them.</li>
         <li>QRIS and USDT are payment details shown to the guest; there is no payment gateway integration.</li>
@@ -152,7 +152,7 @@
   <div class="container footer-row">
     <span>© <span id="year">2026</span> DIKA/OS</span>
     <span class="footer-links"><a href="https://github.com/forsha7class" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="mailto:tautauajayang4@gmail.com">EMAIL ↗</a><a href="https://instagram.com/kwdkaa" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></span>
-    <span>STATIC · NO TRACKING</span>
+    <span>STATIC SITE · NO ANALYTICS</span>
   </div>
 </footer>
 <div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-describedby="langModalDesc" hidden>

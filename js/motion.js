@@ -211,6 +211,8 @@
 
         art.style.setProperty("--px", (px * 100).toFixed(1) + "%");
         art.style.setProperty("--py", (py * 100).toFixed(1) + "%");
+        art.style.setProperty("--shift-x", ((px - 0.5) * -16).toFixed(1) + "px");
+        art.style.setProperty("--shift-y", ((py - 0.5) * -12).toFixed(1) + "px");
         kick();
       },
       { passive: true }
@@ -219,6 +221,8 @@
     art.addEventListener("pointerleave", function () {
       targetX = 0;
       targetY = 0;
+      art.style.setProperty("--shift-x", "0px");
+      art.style.setProperty("--shift-y", "0px");
       kick();
     });
 

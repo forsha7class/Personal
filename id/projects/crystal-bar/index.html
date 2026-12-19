@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crystal Bar — DIKA/OS</title>
-<meta name="description" content="Halaman pemesanan berbasis QR per meja untuk bar di Bali — menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.">
+<meta name="description" content="Halaman pemesanan berbasis QR per meja untuk bar di Bali, lengkap dengan menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.">
 <link rel="canonical" href="https://dikapersonal.my.id/id/projects/crystal-bar/">
 <link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/crystal-bar/">
 <link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/crystal-bar/">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="DIKA/OS">
 <meta property="og:title" content="Crystal Bar — DIKA/OS">
-<meta property="og:description" content="Halaman pemesanan berbasis QR per meja untuk bar di Bali — menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.">
+<meta property="og:description" content="Halaman pemesanan berbasis QR per meja untuk bar di Bali, lengkap dengan menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.">
 <meta property="og:url" content="https://dikapersonal.my.id/id/projects/crystal-bar/">
 <meta property="og:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crystal Bar — DIKA/OS">
-<meta name="twitter:description" content="Halaman pemesanan berbasis QR per meja untuk bar di Bali — menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.">
+<meta name="twitter:description" content="Halaman pemesanan berbasis QR per meja untuk bar di Bali, lengkap dengan menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.">
 <meta name="twitter:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
   <div class="container header-row">
     <a class="brand" href="/id/">
       <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-text"><b>DIKA/OS</b><small>PEMBANGUN SISTEM</small></span>
+      <span class="brand-text"><b>DIKA/OS</b><small>SOFTWARE ENGINEER</small></span>
     </a>
     <nav class="nav" id="siteNav" aria-label="Navigasi utama">
         <a href="/id/">BERANDA</a>
@@ -77,7 +77,7 @@
           <span>2026</span>
         </div>
         <h1 data-vt="crystal-bar">Crystal Bar</h1>
-        <p class="cs-lede">Halaman pemesanan berbasis QR per meja untuk bar di Bali — menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.</p>
+        <p class="cs-lede">Halaman pemesanan berbasis QR per meja untuk bar di Bali, lengkap dengan menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.</p>
         <ul class="cs-facts">
           <li><span>Status</span><strong>Live</strong></li>
           <li><span>Kategori</span><strong>Sistem pemesanan</strong></li>
@@ -89,20 +89,20 @@
       <div class="cs-body">
       <section class="cs-section">
         <h2>Ringkasan</h2>
-        <p>Crystal Bar adalah halaman pemesanan statis untuk bar resmi Bali Crystal College. Tamu memindai kode QR di meja, melihat menu dan paket Valentine, menyusun keranjang, memilih bayar lewat QRIS atau USDT (TRC20), lalu mengirim pesanan ke bar melalui WhatsApp.</p>
+        <p>Crystal Bar adalah halaman pemesanan statis untuk bar resmi Bali Crystal College. Tamu memindai kode QR di meja, melihat menu dan paket Valentine, menyusun keranjang, memilih QRIS atau USDT (TRC20), lalu mengirim pesanan lengkap ke bar melalui WhatsApp.</p>
       </section>
       <section class="cs-section">
-        <h2>Masalah</h2>
-        <p>Bar kecil dengan sepuluh meja butuh alur pemesanan murah yang bisa dipakai dari ponsel mana pun lewat kode QR, tanpa server atau backend pembayaran — tetapi tetap menampilkan nomor meja dan rincian pesanan ke staf.</p>
+        <h2>Latar belakang</h2>
+        <p>Bar dengan sepuluh meja membutuhkan alur pemesanan murah yang dapat diakses dari ponsel mana pun melalui kode QR, tanpa server atau backend pembayaran, sambil tetap meneruskan nomor meja dan rincian pesanan ke staf.</p>
       </section>
       <section class="cs-section">
         <h2>Pendekatan</h2>
-        <p>Satu situs statis dengan kode QR per meja. Keranjang disimpan di localStorage, halaman membaca nomor meja dari URL, mengonversi harga USDT dengan kurs CoinGecko langsung dan kurs cadangan, lalu menyerahkan pesanan lengkap ke WhatsApp. Tanpa backend, akun, maupun basis data.</p>
+        <p>Situs statis dengan satu kode QR per meja. Keranjang disimpan di localStorage, nomor meja dibaca dari URL, harga USDT dikonversi menggunakan kurs CoinGecko langsung dengan cadangan offline, dan pesanan lengkap dikirim ke WhatsApp. Tanpa backend, akun, atau basis data.</p>
       </section>
       <section class="cs-section">
-        <h2>Yang sudah diimplementasikan</h2>
+        <h2>Implementasi</h2>
         <ul>
-        <li>Sepuluh kartu QR meja siap cetak (meja 1–10); masing-masing membuka halaman dengan nomor meja terisi.</li>
+        <li>Sepuluh kartu QR meja siap cetak (meja 1-10); masing-masing membuka halaman dengan nomor meja terisi.</li>
         <li>Menu dan paket Valentine dirender dari satu berkas data (js/menu-data.js).</li>
         <li>Keranjang tersimpan di localStorage dan bisa diubah sebelum checkout.</li>
         <li>Opsi pembayaran QRIS dan USDT (TRC20), dengan kurs tether/IDR dari CoinGecko dan kurs cadangan saat offline.</li>
@@ -112,8 +112,8 @@
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Kontribusi</h2>
-        <p>Repositori publik di akun GitHub Dika (9 commit antara 29 November dan 18 Desember 2026), mencakup struktur halaman, data menu, keranjang, bagian pembayaran, teks dua bahasa, dan perkakas QR.</p>
+        <h2>Peran</h2>
+        <p>Proyek solo: 9 commit antara 29 November dan 18 Desember 2026, mencakup struktur halaman, data menu, keranjang, bagian pembayaran, teks dua bahasa, dan perkakas QR.</p>
       </section>
       <section class="cs-section">
         <h2>Arsitektur dan alur data</h2>
@@ -124,14 +124,14 @@
         <p><code>HTML</code> <code>CSS</code> <code>Vanilla JavaScript</code> <code>localStorage</code> <code>GitHub Pages</code> <code>Python</code></p>
       </section>
       <section class="cs-section">
-        <h2>Bukti</h2>
+        <h2>Tautan</h2>
         <div class="evidence-list">
           <a href="https://forsha7class.github.io/crystal-bar/" target="_blank" rel="noopener noreferrer">Situs live <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/forsha7class/crystal-bar" target="_blank" rel="noopener noreferrer">Kode sumber <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="cs-section">
-        <h2>Batasan yang diketahui</h2>
+        <h2>Batasan</h2>
         <ul>
         <li>Tanpa backend: pesanan diteruskan ke bar lewat WhatsApp; situs tidak mengonfirmasi atau melacaknya.</li>
         <li>QRIS dan USDT adalah detail pembayaran yang ditampilkan ke tamu; tidak ada integrasi payment gateway.</li>
@@ -152,7 +152,7 @@
   <div class="container footer-row">
     <span>© <span id="year">2026</span> DIKA/OS</span>
     <span class="footer-links"><a href="https://github.com/forsha7class" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="mailto:tautauajayang4@gmail.com">EMAIL ↗</a><a href="https://instagram.com/kwdkaa" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></span>
-    <span>STATIS · TANPA PELACAKAN</span>
+    <span>SITUS STATIS · TANPA ANALITIK</span>
   </div>
 </footer>
 <div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-describedby="langModalDesc" hidden>

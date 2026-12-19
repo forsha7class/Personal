@@ -195,6 +195,155 @@
    5. Themis — signature treatment
    ------------------------------------------------------------------ */
 
+/* gold sheen across the accent line */
+.js .hero h1 .line--accent {
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    #f8e5b4 26%,
+    var(--accent) 52%,
+    #e9c57c 78%,
+    var(--accent) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: text-sheen 9s ease-in-out infinite;
+}
+
+@keyframes text-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.eyebrow .dot {
+  animation: dot-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(217, 173, 85, 0.65);
+    opacity: 0.85;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(243, 207, 120, 1);
+    opacity: 1;
+  }
+}
+
+/* pointer-driven parallax on the artwork itself */
+.hero-art .hero-poster {
+  translate: var(--shift-x, 0px) var(--shift-y, 0px);
+  transition: translate 0.35s ease-out;
+}
+
+/* breathing aura behind the figure */
+.art-glow {
+  position: absolute;
+  inset: -18%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    46% 40% at 50% 37%,
+    rgba(243, 207, 120, 0.3),
+    rgba(217, 173, 85, 0.09) 44%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  animation: aura-breathe 7.5s ease-in-out infinite;
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* slow rotating arc around the halo */
+.art-ring {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 38%;
+  width: 78%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 48deg,
+    rgba(243, 207, 120, 0.5) 66deg,
+    transparent 84deg 228deg,
+    rgba(217, 173, 85, 0.38) 246deg,
+    transparent 264deg 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  animation: ring-spin 34s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* diagonal light beam crossing the artwork */
+.art-beam {
+  position: absolute;
+  z-index: 2;
+  top: -32%;
+  left: -36%;
+  width: 30%;
+  height: 164%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 236, 189, 0.08) 35%,
+    rgba(255, 236, 189, 0.2) 50%,
+    rgba(255, 236, 189, 0.08) 65%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  rotate: 18deg;
+  animation: art-beam 11s ease-in-out infinite;
+}
+
+@keyframes art-beam {
+  0%,
+  12% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0.65;
+  }
+  100% {
+    translate: 560% 0;
+    opacity: 0;
+  }
+}
+
 /* slow drift */
 .hero-art img {
   animation: ken-burns 24s ease-in-out infinite alternate;
@@ -295,6 +444,9 @@
 }
 
 .hero.is-idle .art-scan,
+.hero.is-idle .art-glow,
+.hero.is-idle .art-ring,
+.hero.is-idle .art-beam,
 .hero.is-idle .hero-art img {
   animation-play-state: paused;
 }
@@ -599,60 +751,14 @@
 }
 
 /* ------------------------------------------------------------------
-   10. Adaptive 3D hero — render-mode probe readout
-   A decorative status line. js/viewer.js owns the class timing, so the
-   animation only ever runs while the scanner is working.
-   ------------------------------------------------------------------ */
-
-.art-probe {
-  position: absolute;
-  z-index: 4;
-  top: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font: 400 8px var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(217, 173, 85, 0.9);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-
-.hero-art.is-probing .art-probe,
-.hero-art.is-resolved .art-probe {
-  opacity: 1;
-}
-
-.art-probe-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
-}
-
-.hero-art.is-probing .art-probe-dot {
-  animation: probe-pulse 1.1s ease-in-out infinite;
-}
-
-@keyframes probe-pulse {
-  50% {
-    opacity: 0.3;
-  }
-}
-
-/* ------------------------------------------------------------------
-   11. Reduced motion — switches everything off, keeps content visible
+   10. Reduced motion — switches everything off, keeps content visible
    ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress,
   .art-scan,
+  .art-ring,
+  .art-beam,
   .hero-dust,
   .cursor-ring,
   .nav-ink,
@@ -660,17 +766,21 @@
     display: none !important;
   }
 
-  .art-probe {
-    transition: none !important;
+  .js .hero h1 .line--accent {
+    background: none !important;
+    color: var(--accent) !important;
+    -webkit-text-fill-color: var(--accent) !important;
   }
 
-  .hero-art.is-probing .art-probe-dot {
-    animation: none !important;
+  .hero-art .hero-poster {
+    translate: none !important;
   }
 
   .js .hero-copy > *,
   .js .hero-art,
   .hero-art img,
+  .art-glow,
+  .eyebrow .dot,
   .js .reveal,
   .js .frame-corner,
   .js .stack-list li,

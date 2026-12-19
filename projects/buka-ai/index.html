@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Buka AI — DIKA/OS</title>
-<meta name="description" content="Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.">
+<meta name="description" content="Terminal-based AI coding agent with a full-screen TUI, permissioned tools, and resumable sessions.">
 <link rel="canonical" href="https://dikapersonal.my.id/projects/buka-ai/">
 <link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/buka-ai/">
 <link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/buka-ai/">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="DIKA/OS">
 <meta property="og:title" content="Buka AI — DIKA/OS">
-<meta property="og:description" content="Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.">
+<meta property="og:description" content="Terminal-based AI coding agent with a full-screen TUI, permissioned tools, and resumable sessions.">
 <meta property="og:url" content="https://dikapersonal.my.id/projects/buka-ai/">
 <meta property="og:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Buka AI — DIKA/OS">
-<meta name="twitter:description" content="Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.">
+<meta name="twitter:description" content="Terminal-based AI coding agent with a full-screen TUI, permissioned tools, and resumable sessions.">
 <meta name="twitter:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
   <div class="container header-row">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-text"><b>DIKA/OS</b><small>SYSTEMS BUILDER</small></span>
+      <span class="brand-text"><b>DIKA/OS</b><small>SOFTWARE ENGINEER</small></span>
     </a>
     <nav class="nav" id="siteNav" aria-label="Primary navigation">
         <a href="/">HOME</a>
@@ -77,7 +77,7 @@
           <span>2026</span>
         </div>
         <h1 data-vt="buka-ai">Buka AI</h1>
-        <p class="cs-lede">Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.</p>
+        <p class="cs-lede">Terminal-based AI coding agent with a full-screen TUI, permissioned tools, and resumable sessions.</p>
         <ul class="cs-facts">
           <li><span>Status</span><strong>Live</strong></li>
           <li><span>Category</span><strong>Developer tool</strong></li>
@@ -89,18 +89,18 @@
       <div class="cs-body">
       <section class="cs-section">
         <h2>Overview</h2>
-        <p>Buka is a terminal-native AI coding agent that reads and edits files, runs commands, searches code and keeps working until the task is done. It runs in your terminal against any OpenAI-compatible endpoint, or natively against Anthropic and Google Gemini — with no provider SDK, no daemon and no database.</p>
+        <p>Buka AI is a terminal-based coding agent that reads and edits files, runs shell commands, searches repositories, and continues until a task is complete. It supports OpenAI-compatible endpoints as well as native Anthropic and Google Gemini adapters, with no provider SDK, daemon, or database.</p>
       </section>
       <section class="cs-section">
-        <h2>Problem</h2>
-        <p>Coding agents usually tie you to one provider, ship a heavy daemon or SDK, or leave the agent loop unproven. The goal was an agent that lives in the terminal, works with any OpenAI-compatible endpoint, and can be tested end to end.</p>
+        <h2>Background</h2>
+        <p>Coding agents are often tied to a single provider, require a background daemon or SDK, or lack end-to-end tests for the agent loop. Buka was built as a terminal-first CLI that works with multiple providers and can be verified deterministically.</p>
       </section>
       <section class="cs-section">
         <h2>Approach</h2>
-        <p>A single Node.js CLI with a full-screen Ink TUI, seven permissioned tools, append-only JSONL session logs and persistent context compaction. Providers are reached directly over HTTP, and a scripted fake provider makes the agent loop deterministic under test.</p>
+        <p>A single Node.js CLI with a full-screen Ink TUI, seven permissioned tools, append-only JSONL session logs, and persistent context compaction. Providers are called directly over HTTP, and a scripted fake provider makes the agent loop deterministic in tests.</p>
       </section>
       <section class="cs-section">
-        <h2>What is implemented</h2>
+        <h2>Implementation</h2>
         <ul>
         <li>Full-screen TUI with its own scrollback, block cursor, keyboard navigation and a split-pane sidebar on terminals 100 columns or wider.</li>
         <li>Seven tools with per-tool permissions: read, write, edit, glob, grep, list and bash.</li>
@@ -113,8 +113,8 @@
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Contribution</h2>
-        <p>Public repository under Dika&#39;s GitHub account — 22 commits by a single author between 25 and 31 October 2026, covering the CLI, TUI, agent loop, provider adapters, seven tools, tests and installer.</p>
+        <h2>Role</h2>
+        <p>Solo project: 22 commits between 25 and 31 October 2026, covering the CLI, TUI, agent loop, provider adapters, tools, tests, and installer.</p>
       </section>
       <section class="cs-section">
         <h2>Architecture and data flow</h2>
@@ -125,7 +125,7 @@
         <p><code>TypeScript</code> <code>Node.js 22+</code> <code>React 19</code> <code>Ink 8</code> <code>Zod</code></p>
       </section>
       <section class="cs-section">
-        <h2>Verification</h2>
+        <h2>Testing &amp; verification</h2>
         <ul>
         <li>The README documents 245 unit and integration tests (npm test) that run without network access, covering text layout, the input editor, the reducer, diffs, highlighting, all seven tools against a real temporary filesystem, session storage, provider decoding and the agent loop.</li>
         <li>35 end-to-end TUI checks (npm run test:smoke) run against a live provider.</li>
@@ -134,13 +134,13 @@
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Evidence</h2>
+        <h2>Links</h2>
         <div class="evidence-list">
           <a href="https://github.com/forsha7class/buka-ai" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="cs-section">
-        <h2>Known limitations</h2>
+        <h2>Limitations</h2>
         <ul>
         <li>Markdown rendering is deliberately minimal: fenced code, headings, bullets, blockquotes and inline emphasis — no tables, links or nested lists.</li>
         <li>The interface is keyboard-only; there is no mouse capture.</li>
@@ -163,7 +163,7 @@
   <div class="container footer-row">
     <span>© <span id="year">2026</span> DIKA/OS</span>
     <span class="footer-links"><a href="https://github.com/forsha7class" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="mailto:tautauajayang4@gmail.com">EMAIL ↗</a><a href="https://instagram.com/kwdkaa" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></span>
-    <span>STATIC · NO TRACKING</span>
+    <span>STATIC SITE · NO ANALYTICS</span>
   </div>
 </footer>
 <div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-describedby="langModalDesc" hidden>

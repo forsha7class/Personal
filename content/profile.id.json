@@ -1,11 +1,11 @@
 {
   "displayName": "Dika",
-  "role": "Pembangun sistem",
-  "focus": "Hukum × Teknologi",
+  "role": "Software Engineer",
+  "focus": "Aplikasi web · Hukum & teknologi",
   "bio": [
-    "Saya Dika — pembangun sistem yang bekerja di titik temu rekayasa perangkat lunak, hukum, dan teknologi.",
-    "Saya peduli pada cara sistem berperilaku saat ada yang salah: state yang eksplisit, mode kegagalan yang jelas, dan antarmuka yang tetap nyaman di layar kecil dengan keyboard. Sebagian besar yang saya bangun berupa perangkat lunak web, biasanya dengan TypeScript, React, atau Next.js.",
-    "Karya ini publik dengan sengaja. Setiap proyek di sini menautkan sumbernya, menyebut apa yang belum ada, dan bisa diperiksa oleh siapa pun yang tidak percaya begitu saja."
+    "Saya Dika, software engineer yang membangun aplikasi web dan situs statis. Saya bekerja terutama dengan TypeScript, React, dan Next.js, mulai dari pengembangan antarmuka dan manajemen state hingga build dan deployment.",
+    "Fokus utama saya adalah keandalan: state yang eksplisit, penanganan error yang dapat diprediksi, dan antarmuka yang tetap nyaman digunakan dengan keyboard di layar kecil. Saya juga menulis pengujian unit, end-to-end, dan aksesibilitas untuk memverifikasi perilaku sebelum rilis.",
+    "Setiap studi kasus di portofolio ini menyertakan kode sumber publik, catatan batasan, dan langkah verifikasi."
   ],
   "fullName": "",
   "basedIn": "",

@@ -43,7 +43,7 @@
   <div class="container header-row">
     <a class="brand" href="/id/">
       <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-text"><b>DIKA/OS</b><small>PEMBANGUN SISTEM</small></span>
+      <span class="brand-text"><b>DIKA/OS</b><small>SOFTWARE ENGINEER</small></span>
     </a>
     <nav class="nav" id="siteNav" aria-label="Navigasi utama">
         <a href="/id/">BERANDA</a>
@@ -89,32 +89,32 @@
       <div class="cs-body">
       <section class="cs-section">
         <h2>Ringkasan</h2>
-        <p>RIZZY adalah presentasi merek statis yang dipadukan dengan alur pemesanan yang sepenuhnya disimulasikan. Pengunjung dapat menyusun pesanan, meninjaunya, lalu melewati pembayaran QRIS atau USDT palsu hingga status selesai — tanpa backend, tanpa basis data, dan tanpa uang yang berpindah.</p>
+        <p>RIZZY adalah situs merek statis dengan alur pemesanan yang disimulasikan sepenuhnya. Pengunjung dapat menyusun pesanan, meninjau ringkasan, lalu menyelesaikan simulasi pembayaran QRIS atau USDT. Tidak ada backend, basis data, atau transaksi nyata.</p>
       </section>
       <section class="cs-section">
-        <h2>Masalah</h2>
-        <p>Menampilkan pengalaman pemesanan biasanya butuh stack pembayaran yang berfungsi. Itu mahal untuk dibangun sebelum konsepnya tervalidasi, jadi demo harus menunjukkan seluruh perjalanan tanpa berpura-pura menjadi toko sungguhan.</p>
+        <h2>Latar belakang</h2>
+        <p>Pengalaman pemesanan biasanya membutuhkan stack pembayaran yang berfungsi, yang mahal untuk dibangun sebelum konsep tervalidasi. Demo perlu menampilkan seluruh alur pelanggan tanpa berperilaku seperti toko aktif.</p>
       </section>
       <section class="cs-section">
         <h2>Pendekatan</h2>
-        <p>Demo khusus browser yang mereproduksi alur pemesanan memakai state machine eksplisit. Pembayaran disimulasikan dan setiap layar menyatakan dengan jelas bahwa tidak ada pesanan atau pembayaran nyata yang terjadi.</p>
+        <p>Demo berbasis browser yang memodelkan alur pemesanan dengan state machine eksplisit. Pembayaran disimulasikan, dan setiap layar pembayaran menyatakan bahwa tidak ada pesanan atau transaksi nyata yang terjadi.</p>
       </section>
       <section class="cs-section">
-        <h2>Yang sudah diimplementasikan</h2>
+        <h2>Implementasi</h2>
         <ul>
         <li>Halaman landing yang memperkenalkan merek dan konsep produk RIZZY.</li>
-        <li>Penyusun pesanan: pilih paket dan jumlah.</li>
-        <li>Ringkasan checkout yang diturunkan dari pesanan yang dipilih.</li>
+        <li>Penyusun pesanan dengan pilihan paket dan jumlah.</li>
+        <li>Ringkasan checkout yang dihitung dari pesanan yang dipilih.</li>
         <li>Layar pembayaran QRIS dan USDT simulasi, termasuk status kurang bayar dan lebih bayar yang eksplisit.</li>
-        <li>State machine demo yang deterministik — status tidak pernah maju sendiri dan tidak pernah diacak.</li>
-        <li>Routing hash (#/, #/order, #/checkout, #/payment) sehingga tidak perlu aturan rewrite server.</li>
-        <li>Empty state yang aman: me-refresh deep link kehilangan pesanan di memori secara sengaja, bukan gagal.</li>
+        <li>State machine demo yang deterministik: status tidak maju otomatis dan tidak menggunakan nilai acak.</li>
+        <li>Routing hash (#/, #/order, #/checkout, #/payment) sehingga tidak memerlukan aturan rewrite server.</li>
+        <li>Empty state aman: memuat ulang deep link menghapus pesanan di memori secara sengaja, bukan menampilkan error.</li>
         <li>Kontrol reset yang mengembalikan demo ke keadaan idle.</li>
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Kontribusi</h2>
-        <p>Repositori publik di akun GitHub Dika dengan riwayat satu penulis sebanyak 6 commit. Antarmuka, state machine, logika harga, dan konfigurasi demo semuanya berada dalam satu basis kode.</p>
+        <h2>Peran</h2>
+        <p>Proyek solo: 6 commit. Antarmuka, state machine, logika harga, dan konfigurasi demo dikelola dalam satu repositori.</p>
       </section>
       <section class="cs-section">
         <h2>Arsitektur dan alur data</h2>
@@ -125,33 +125,33 @@
         <p><code>React 19</code> <code>TypeScript</code> <code>Vite 8</code> <code>Tailwind CSS 4</code> <code>Motion for React</code></p>
       </section>
       <section class="cs-section">
-        <h2>Verifikasi</h2>
+        <h2>Pengujian dan verifikasi</h2>
         <ul>
-        <li>Pengujian unit mencakup state machine demo, harga, pemformatan, dan konfigurasi katalog (23 kasus uji di sumber).</li>
-        <li>Playwright dengan axe-core dikonfigurasi untuk pengujian end-to-end dan aksesibilitas.</li>
+        <li>Pengujian unit mencakup state machine demo, logika harga, pemformatan, dan konfigurasi katalog (23 kasus uji di kode sumber).</li>
+        <li>Playwright dan axe-core dikonfigurasi untuk pemeriksaan end-to-end dan aksesibilitas.</li>
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Bukti</h2>
+        <h2>Tautan</h2>
         <div class="evidence-list">
           <a href="https://forsha7class.github.io/rizzy/" target="_blank" rel="noopener noreferrer">Demo langsung <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/forsha7class/rizzy" target="_blank" rel="noopener noreferrer">Kode sumber <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="cs-figure">
           <img src="/assets/projects/rizzy-landing.webp" alt="Halaman landing RIZZY yang ditampilkan pada lebar 1440 piksel" loading="lazy" decoding="async">
-          <figcaption>Halaman landing — presentasi merek pada 1440 px.</figcaption>
+          <figcaption>Halaman landing pada 1440 px.</figcaption>
         </figure>
         <figure class="cs-figure">
           <img src="/assets/projects/rizzy-payment.webp" alt="Layar pembayaran simulasi RIZZY yang menampilkan transaksi QRIS tertunda" loading="lazy" decoding="async">
-          <figcaption>Langkah pembayaran simulasi — jelas ditandai sebagai demo.</figcaption>
+          <figcaption>Langkah pembayaran simulasi, ditandai sebagai demo.</figcaption>
         </figure>
       </section>
       <section class="cs-section">
-        <h2>Batasan yang diketahui</h2>
+        <h2>Batasan</h2>
         <ul>
-        <li>Hanya demo — tidak ada pesanan yang diterima dan tidak ada pembayaran yang diproses.</li>
-        <li>Tanpa backend, basis data, atau persistensi; me-refresh deep link sengaja menghilangkan pesanan.</li>
-        <li>Tanpa autentikasi, analytics, atau integrasi pihak ketiga.</li>
+        <li>Hanya demo: tidak ada pesanan yang diterima dan tidak ada pembayaran yang diproses.</li>
+        <li>Tanpa backend, basis data, atau persistensi; memuat ulang deep link mengatur ulang pesanan di memori.</li>
+        <li>Tanpa autentikasi, analitik, atau integrasi pihak ketiga.</li>
       </ul>
       </section>
       </div>
@@ -167,7 +167,7 @@
   <div class="container footer-row">
     <span>© <span id="year">2026</span> DIKA/OS</span>
     <span class="footer-links"><a href="https://github.com/forsha7class" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="mailto:tautauajayang4@gmail.com">EMAIL ↗</a><a href="https://instagram.com/kwdkaa" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></span>
-    <span>STATIS · TANPA PELACAKAN</span>
+    <span>SITUS STATIS · TANPA ANALITIK</span>
   </div>
 </footer>
 <div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-describedby="langModalDesc" hidden>

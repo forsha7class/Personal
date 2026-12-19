@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Buka AI — DIKA/OS</title>
-<meta name="description" content="Agen coding AI berbasis terminal — TUI layar penuh, pemakaian tool sungguhan, sesi yang bisa dilanjutkan.">
+<meta name="description" content="Agen coding berbasis terminal dengan TUI layar penuh, tool berizin, dan sesi yang dapat dilanjutkan.">
 <link rel="canonical" href="https://dikapersonal.my.id/id/projects/buka-ai/">
 <link rel="alternate" hreflang="en" href="https://dikapersonal.my.id/projects/buka-ai/">
 <link rel="alternate" hreflang="id" href="https://dikapersonal.my.id/id/projects/buka-ai/">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="DIKA/OS">
 <meta property="og:title" content="Buka AI — DIKA/OS">
-<meta property="og:description" content="Agen coding AI berbasis terminal — TUI layar penuh, pemakaian tool sungguhan, sesi yang bisa dilanjutkan.">
+<meta property="og:description" content="Agen coding berbasis terminal dengan TUI layar penuh, tool berizin, dan sesi yang dapat dilanjutkan.">
 <meta property="og:url" content="https://dikapersonal.my.id/id/projects/buka-ai/">
 <meta property="og:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Buka AI — DIKA/OS">
-<meta name="twitter:description" content="Agen coding AI berbasis terminal — TUI layar penuh, pemakaian tool sungguhan, sesi yang bisa dilanjutkan.">
+<meta name="twitter:description" content="Agen coding berbasis terminal dengan TUI layar penuh, tool berizin, dan sesi yang dapat dilanjutkan.">
 <meta name="twitter:image" content="https://dikapersonal.my.id/assets/og.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +43,7 @@
   <div class="container header-row">
     <a class="brand" href="/id/">
       <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-text"><b>DIKA/OS</b><small>PEMBANGUN SISTEM</small></span>
+      <span class="brand-text"><b>DIKA/OS</b><small>SOFTWARE ENGINEER</small></span>
     </a>
     <nav class="nav" id="siteNav" aria-label="Navigasi utama">
         <a href="/id/">BERANDA</a>
@@ -77,7 +77,7 @@
           <span>2026</span>
         </div>
         <h1 data-vt="buka-ai">Buka AI</h1>
-        <p class="cs-lede">Agen coding AI berbasis terminal — TUI layar penuh, pemakaian tool sungguhan, sesi yang bisa dilanjutkan.</p>
+        <p class="cs-lede">Agen coding berbasis terminal dengan TUI layar penuh, tool berizin, dan sesi yang dapat dilanjutkan.</p>
         <ul class="cs-facts">
           <li><span>Status</span><strong>Live</strong></li>
           <li><span>Kategori</span><strong>Alat pengembang</strong></li>
@@ -89,18 +89,18 @@
       <div class="cs-body">
       <section class="cs-section">
         <h2>Ringkasan</h2>
-        <p>Buka adalah agen coding AI berbasis terminal yang membaca dan mengubah berkas, menjalankan perintah, mencari kode, dan terus bekerja sampai tugasnya selesai. Ia berjalan di terminal terhadap endpoint apa pun yang kompatibel OpenAI, atau secara native ke Anthropic dan Google Gemini — tanpa SDK provider, daemon, maupun basis data.</p>
+        <p>Buka AI adalah agen coding berbasis terminal yang membaca dan mengubah berkas, menjalankan perintah shell, mencari kode, dan terus bekerja hingga tugas selesai. Ia mendukung endpoint kompatibel OpenAI serta adapter native Anthropic dan Google Gemini, tanpa SDK provider, daemon, atau basis data.</p>
       </section>
       <section class="cs-section">
-        <h2>Masalah</h2>
-        <p>Agen coding biasanya mengikatmu ke satu provider, membawa daemon atau SDK yang berat, atau membiarkan agent loop-nya belum terbukti. Tujuannya adalah agen yang hidup di terminal, bekerja dengan endpoint kompatibel OpenAI mana pun, dan bisa diuji dari ujung ke ujung.</p>
+        <h2>Latar belakang</h2>
+        <p>Agen coding sering terikat pada satu provider, membutuhkan daemon atau SDK latar belakang, atau belum memiliki pengujian end-to-end untuk agent loop. Buka dirancang sebagai CLI terminal-first yang mendukung beberapa provider dan dapat diverifikasi secara deterministik.</p>
       </section>
       <section class="cs-section">
         <h2>Pendekatan</h2>
-        <p>Satu CLI Node.js dengan TUI Ink layar penuh, tujuh tool berizin, log sesi JSONL append-only, dan kompaksi konteks persisten. Provider dihubungi langsung lewat HTTP, dan provider palsu berbasis skrip membuat agent loop deterministik saat diuji.</p>
+        <p>Satu CLI Node.js dengan TUI Ink layar penuh, tujuh tool berizin, log sesi JSONL append-only, dan kompaksi konteks persisten. Provider dipanggil langsung melalui HTTP, dan provider palsu berbasis skrip membuat agent loop deterministik saat pengujian.</p>
       </section>
       <section class="cs-section">
-        <h2>Yang sudah diimplementasikan</h2>
+        <h2>Implementasi</h2>
         <ul>
         <li>TUI layar penuh dengan scrollback sendiri, block cursor, navigasi keyboard, dan sidebar split-pane pada terminal selebar 100 kolom atau lebih.</li>
         <li>Tujuh tool dengan izin per tool: read, write, edit, glob, grep, list, dan bash.</li>
@@ -113,8 +113,8 @@
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Kontribusi</h2>
-        <p>Repositori publik di akun GitHub Dika — 22 commit oleh satu penulis antara 25 dan 31 Oktober 2026, mencakup CLI, TUI, agent loop, adapter provider, tujuh tool, pengujian, dan installer.</p>
+        <h2>Peran</h2>
+        <p>Proyek solo: 22 commit antara 25 dan 31 Oktober 2026, mencakup CLI, TUI, agent loop, adapter provider, tool, pengujian, dan installer.</p>
       </section>
       <section class="cs-section">
         <h2>Arsitektur dan alur data</h2>
@@ -125,7 +125,7 @@
         <p><code>TypeScript</code> <code>Node.js 22+</code> <code>React 19</code> <code>Ink 8</code> <code>Zod</code></p>
       </section>
       <section class="cs-section">
-        <h2>Verifikasi</h2>
+        <h2>Pengujian dan verifikasi</h2>
         <ul>
         <li>README mendokumentasikan 245 uji unit dan integrasi (npm test) yang berjalan tanpa jaringan, mencakup layout teks, editor input, reducer, diff, highlighting, ketujuh tool terhadap sistem berkas sementara sungguhan, penyimpanan sesi, dekode provider, dan agent loop.</li>
         <li>35 pemeriksaan TUI end-to-end (npm run test:smoke) berjalan terhadap provider live.</li>
@@ -134,13 +134,13 @@
       </ul>
       </section>
       <section class="cs-section">
-        <h2>Bukti</h2>
+        <h2>Tautan</h2>
         <div class="evidence-list">
           <a href="https://github.com/forsha7class/buka-ai" target="_blank" rel="noopener noreferrer">Kode sumber <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="cs-section">
-        <h2>Batasan yang diketahui</h2>
+        <h2>Batasan</h2>
         <ul>
         <li>Rendering Markdown sengaja minimal: fenced code, heading, bullet, blockquote, dan penekanan inline — tanpa tabel, tautan, atau daftar bersarang.</li>
         <li>Antarmuka hanya keyboard; tidak ada mouse capture.</li>
@@ -163,7 +163,7 @@
   <div class="container footer-row">
     <span>© <span id="year">2026</span> DIKA/OS</span>
     <span class="footer-links"><a href="https://github.com/forsha7class" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="mailto:tautauajayang4@gmail.com">EMAIL ↗</a><a href="https://instagram.com/kwdkaa" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></span>
-    <span>STATIS · TANPA PELACAKAN</span>
+    <span>SITUS STATIS · TANPA ANALITIK</span>
   </div>
 </footer>
 <div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-describedby="langModalDesc" hidden>

@@ -45,7 +45,7 @@ const UI = {
   en: {
     skip: "Skip to content",
     navAria: "Primary navigation",
-    brandSub: "SYSTEMS BUILDER",
+    brandSub: "SOFTWARE ENGINEER",
     nav: { home: "Home", projects: "Projects", stack: "Stack", about: "About", contact: "Contact" },
     terminalCta: "TERMINAL",
     ogLocale: "en_US",
@@ -61,7 +61,7 @@ const UI = {
       github: "GITHUB ↗",
       email: "EMAIL ↗",
       instagram: "INSTAGRAM ↗",
-      static: "STATIC · NO TRACKING"
+      static: "STATIC SITE · NO ANALYTICS"
     },
     profileLabels: {
       name: "Name",
@@ -70,20 +70,20 @@ const UI = {
       basedIn: "Based in",
       studying: "Studying",
       languages: "Languages",
-      buildLog: "Build log",
+      buildLog: "Published projects",
       published: (n) => `${n} published`
     },
     caseSections: {
       overview: "Overview",
-      problem: "Problem",
+      problem: "Background",
       approach: "Approach",
-      implemented: "What is implemented",
-      contribution: "Contribution",
+      implemented: "Implementation",
+      contribution: "Role",
       architecture: "Architecture and data flow",
       stack: "Stack",
-      verification: "Verification",
-      evidence: "Evidence",
-      limitations: "Known limitations",
+      verification: "Testing & verification",
+      evidence: "Links",
+      limitations: "Limitations",
       nextSteps: "Next steps"
     },
     breadcrumb: { home: "Home", projects: "Projects", aria: "Breadcrumb" },
@@ -106,7 +106,7 @@ const UI = {
   id: {
     skip: "Lewati ke konten",
     navAria: "Navigasi utama",
-    brandSub: "PEMBANGUN SISTEM",
+    brandSub: "SOFTWARE ENGINEER",
     nav: { home: "Beranda", projects: "Proyek", stack: "Stack", about: "Tentang", contact: "Kontak" },
     terminalCta: "TERMINAL",
     ogLocale: "id_ID",
@@ -126,7 +126,7 @@ const UI = {
       github: "GITHUB ↗",
       email: "EMAIL ↗",
       instagram: "INSTAGRAM ↗",
-      static: "STATIS · TANPA PELACAKAN"
+      static: "SITUS STATIS · TANPA ANALITIK"
     },
     profileLabels: {
       name: "Nama",
@@ -135,20 +135,20 @@ const UI = {
       basedIn: "Domisili",
       studying: "Pendidikan",
       languages: "Bahasa",
-      buildLog: "Catatan build",
+      buildLog: "Proyek terbit",
       published: (n) => `${n} terbit`
     },
     caseSections: {
       overview: "Ringkasan",
-      problem: "Masalah",
+      problem: "Latar belakang",
       approach: "Pendekatan",
-      implemented: "Yang sudah diimplementasikan",
-      contribution: "Kontribusi",
+      implemented: "Implementasi",
+      contribution: "Peran",
       architecture: "Arsitektur dan alur data",
       stack: "Stack",
-      verification: "Verifikasi",
-      evidence: "Bukti",
-      limitations: "Batasan yang diketahui",
+      verification: "Pengujian dan verifikasi",
+      evidence: "Tautan",
+      limitations: "Batasan",
       nextSteps: "Langkah berikutnya"
     },
     breadcrumb: { home: "Beranda", projects: "Proyek", aria: "Breadcrumb" },
@@ -684,20 +684,20 @@ function commonFor(lang) {
 
 const pageText = {
   en: {
-    homeTitle: "DIKA/OS — I build systems, not just interfaces",
+    homeTitle: "Dika — Software Engineer | Web Applications & Static Sites",
     homeDescription:
-      "Dika — systems builder. Software engineering, static systems and quality engineering, with case studies that show public evidence for every claim.",
+      "Portfolio of Dika, a software engineer building web applications and static sites with TypeScript, React, and Next.js. Technical case studies with source code and testing notes.",
     projectsTitle: `Projects — ${site.name}`,
     projectsDescription:
-      "Case studies for every published build: what is implemented, what is not, and how to verify it."
+      "Technical case studies for published projects: implementation details, architecture, testing, source links, and known limitations."
   },
   id: {
-    homeTitle: "DIKA/OS — Saya membangun sistem, bukan sekadar antarmuka",
+    homeTitle: "Dika — Software Engineer | Aplikasi Web & Situs Statis",
     homeDescription:
-      "Dika — pembangun sistem. Rekayasa perangkat lunak, sistem statis, dan rekayasa kualitas, dengan studi kasus yang menyertakan bukti publik untuk setiap klaim.",
+      "Portofolio Dika, software engineer yang membangun aplikasi web dan situs statis dengan TypeScript, React, dan Next.js. Studi kasus teknis dengan kode sumber dan catatan pengujian.",
     projectsTitle: `Proyek — ${site.name}`,
     projectsDescription:
-      "Studi kasus untuk setiap karya yang terbit: apa yang sudah diimplementasikan, apa yang belum, dan cara memverifikasinya."
+      "Studi kasus teknis untuk proyek yang telah terbit: detail implementasi, arsitektur, pengujian, tautan sumber, dan batasan yang diketahui."
   }
 };
 
@@ -724,7 +724,7 @@ for (const lang of LANGS) {
       description: texts.homeDescription,
       body: fill(homeSources[lang], common),
       active: "home",
-      extraHead: '<script src="/js/viewer.js" defer></script>'
+      extraHead: ""
     })
   );
 
@@ -787,17 +787,17 @@ emit(
   page({
     path: "/404.html",
     title: `Not found — ${site.name}`,
-    description: "This page does not exist.",
+    description: "Page not found.",
     active: "",
     extraHead: '<meta name="robots" content="noindex">',
     body: `<div class="container">
     <div class="cs">
-      <div class="cs-kicker"><span>404</span><span>Not found · Tidak ditemukan</span></div>
-      <h1>That route is not wired up.</h1>
-      <p class="cs-lede">The page you asked for does not exist. The published work and the rest of the site do. / Halaman yang kamu cari tidak ada. Karya yang terbit dan bagian lain situs ini tetap ada.</p>
+      <div class="cs-kicker"><span>404</span><span>Page not found · Halaman tidak ditemukan</span></div>
+      <h1>Page not found.</h1>
+      <p class="cs-lede">This URL does not exist. Use the links below to return to the homepage or browse projects. / Alamat ini tidak tersedia. Gunakan tautan di bawah untuk kembali ke beranda atau melihat daftar proyek.</p>
       <div class="cs-next cs-next--flush">
-        <a class="btn primary" href="/">BACK HOME</a>
-        <a class="btn" href="/projects/">PROJECTS</a>
+        <a class="btn primary" href="/">BACK TO HOME</a>
+        <a class="btn" href="/projects/">VIEW PROJECTS</a>
         <a class="btn" href="/id/">BERANDA (ID)</a>
       </div>
     </div>

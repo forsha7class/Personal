@@ -2,17 +2,17 @@
       <canvas class="hero-dust" aria-hidden="true"></canvas>
       <div class="container hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> DIKA — PEMBANGUN SISTEM</p>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> DIKA — SOFTWARE ENGINEER</p>
 
           <h1>
-            <span class="line">Saya membangun sistem,</span>
-            <span class="line line--accent">bukan sekadar antarmuka.</span>
+            <span class="line">Software engineer yang membangun</span>
+            <span class="line line--accent">aplikasi web yang andal.</span>
           </h1>
 
           <p class="hero-lede">
-            Saya Dika — pembangun sistem yang bekerja di titik temu rekayasa perangkat lunak dan hukum.
-            Saya membangun antarmuka yang disentuh orang, state di belakangnya, dan tes yang menjaga
-            keduanya tetap jujur.
+            Saya Dika, software engineer yang bekerja dengan TypeScript, React, dan Next.js. Saya
+            membangun aplikasi web dan situs statis, mulai dari antarmuka dan manajemen state hingga
+            pengujian dan deployment.
           </p>
 
           <div class="hero-actions">
@@ -21,59 +21,38 @@
           </div>
 
           <div class="hero-meta">
-            <div><span>KARYA TERBIT</span><strong>{{publishedCount}}</strong></div>
-            <div><span>RILIS TERBARU</span>{{latestProject}}</div>
-            <div><span>STACK INTI</span><strong>TS · REACT · NEXT</strong></div>
+            <div><span>PROYEK TERBIT</span><strong>{{publishedCount}}</strong></div>
+            <div><span>PROYEK TERBARU</span>{{latestProject}}</div>
+            <div><span>STACK UTAMA</span><strong>TYPESCRIPT · REACT · NEXT.JS</strong></div>
           </div>
         </div>
 
-        <div class="hero-art" data-pointer-glow data-render="poster">
+        <div class="hero-art" data-pointer-glow>
           <img
             class="hero-poster"
             src="/assets/themis-hero.webp"
             srcset="/assets/themis-hero-640.webp 640w, /assets/themis-hero-768.webp 768w, /assets/themis-hero.webp 1024w"
             sizes="(max-width: 1040px) min(92vw, 460px), 46vw"
-            alt="Themis — dewi keadilan bermata tertutup yang memegang timbangan emas dan pedang, dibingkai halo bercahaya."
+            alt="Themis, dewi keadilan dalam mitologi Yunani, bermata tertutup sambil memegang timbangan emas dan pedang, dibingkai halo emas."
             width="1024"
             height="1536"
             fetchpriority="high"
             decoding="async"
           >
-          <model-viewer
-            class="hero-model"
-            src="/assets/3d/themis.glb"
-            poster="/assets/themis-hero.webp"
-            alt="Themis — dewi keadilan bermata tertutup dengan timbangan emas dan pedang, dirender sebagai patung 3D low-poly ringan yang dibuat dengan Sculta."
-            camera-controls
-            touch-action="pan-y"
-            camera-orbit="14deg 80deg 5.2m"
-            camera-target="0.17m 1.13m 0m"
-            min-field-of-view="22deg"
-            max-field-of-view="42deg"
-            exposure="1.08"
-            tone-mapping="aces"
-            shadow-intensity="0.35"
-            interpolation-decay="90"
-            environment-image="neutral"
-            interaction-prompt="none"
-            loading="lazy"
-            reveal="auto"
-          ></model-viewer>
+          <span class="art-glow" aria-hidden="true"></span>
+          <span class="art-ring" aria-hidden="true"></span>
+          <span class="art-beam" aria-hidden="true"></span>
           <span class="art-scan" aria-hidden="true"></span>
           <div class="art-scrim" aria-hidden="true"></div>
           <span class="frame-corner frame-tl" aria-hidden="true"></span>
           <span class="frame-corner frame-tr" aria-hidden="true"></span>
           <span class="frame-corner frame-bl" aria-hidden="true"></span>
           <span class="frame-corner frame-br" aria-hidden="true"></span>
-          <span class="art-label art-label--tl">SIGNATURE / THEMIS-01</span>
+          <span class="art-label art-label--tl">THEMIS · DEWI KEADILAN</span>
           <span class="art-label art-label--br">HUKUM × TEKNOLOGI</span>
           <div class="art-caption">
             <span>SIMBOL</span>
             <strong>THEMIS</strong>
-          </div>
-          <div class="art-probe" aria-hidden="true">
-            <span class="art-probe-dot"></span>
-            <span class="art-probe-text" data-probe-text>SCULTA 3D · ADAPTIVE RENDER</span>
           </div>
         </div>
       </div>
@@ -83,7 +62,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-id">01 / TENTANG</span>
-          <h2 class="scramble">Sistem dulu, dekorasi kemudian.</h2>
+          <h2 class="scramble">Rekayasa yang berfokus pada keandalan dan aksesibilitas.</h2>
         </div>
 
         <div class="about-grid">
@@ -93,7 +72,7 @@
 
           <div class="about-side">
             <aside class="identity-card reveal" data-motion="right" aria-label="Identitas">
-              <span class="identity-label">IDENTITAS</span>
+              <span class="identity-label">PROFIL</span>
               <dl class="identity-rows">
                 {{identityRows}}
               </dl>
@@ -101,16 +80,16 @@
 
             <ul class="principles reveal" data-motion="right">
               <li>
-                <b>Bukti di atas kata sifat</b>
-                <span>Kalau tidak bisa dibuka, dijalankan, atau dibaca, itu tidak masuk ke halaman ini.</span>
+                <b>Bukti publik</b>
+                <span>Setiap proyek menyertakan tautan ke kode sumber publik atau deployment live. Fitur yang belum diimplementasikan dicatat sebagai batasan.</span>
               </li>
               <li>
-                <b>Membosankan di titik penting</b>
-                <span>State yang bisa diprediksi, mode kegagalan yang eksplisit, tanpa sihir di jalur kritis.</span>
+                <b>State yang eksplisit</b>
+                <span>State aplikasi, izin, dan mode kegagalan dimodelkan secara langsung, tidak dibiarkan implisit di UI.</span>
               </li>
               <li>
-                <b>Aksesibel sejak awal</b>
-                <span>Jalur keyboard, fokus, dan kontras adalah bagian dari build, bukan pembersihan belakangan.</span>
+                <b>Aksesibilitas dan pengujian</b>
+                <span>Navigasi keyboard, gaya fokus, dan kontras menjadi bagian dari pengembangan, bersama pengujian unit, E2E, dan aksesibilitas otomatis.</span>
               </li>
             </ul>
           </div>
@@ -122,17 +101,17 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-id">02 / TERMINAL</span>
-          <h2 class="scramble">Tanya sistemnya.</h2>
+          <h2 class="scramble">Shell interaktif.</h2>
           <p>
-            Lapisan navigasi read-only di atas konten yang sama di halaman ini. Ketik <code>help</code> untuk
-            melihat perintah — atau abaikan saja dan pakai tautan, yang selalu berfungsi.
+            Antarmuka terminal read-only untuk menjelajahi portofolio ini. Ketik <code>help</code> untuk
+            melihat perintah yang tersedia, atau gunakan tautan navigasi biasa.
           </p>
         </div>
 
         <div class="console reveal" data-terminal>
           <div class="console-bar">
             <span class="console-title"><b aria-hidden="true">›</b> DIKA/OS — SHELL</span>
-            <span class="console-hint">read-only · tidak ada perintah yang mencapai server</span>
+            <span class="console-hint">read-only · berjalan lokal di browser</span>
           </div>
 
           <div class="console-log" data-term-log role="log" aria-live="polite" aria-label="Keluaran terminal"></div>
@@ -161,41 +140,40 @@
     <section class="section" id="build">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-id">03 / YANG SAYA BANGUN</span>
-          <h2 class="scramble">Tiga hal yang selalu saya kembali ke sana.</h2>
+          <span class="section-id">03 / BIDANG KERJA</span>
+          <h2 class="scramble">Yang saya kerjakan.</h2>
           <p>
-            Bukan daftar semua yang pernah saya sentuh — daftar pekerjaan yang benar-benar ditunjukkan oleh
-            studi kasus.
+            Tiga bidang utama yang tercakup dalam studi kasus proyek.
           </p>
         </div>
 
         <div class="cap-grid">
           <article class="cap-card reveal" data-motion="left">
             <span class="cap-index">01</span>
-            <h3>Antarmuka produk</h3>
+            <h3>Aplikasi web</h3>
             <p>
-              Antarmuka React dan TypeScript yang tetap nyaman dengan motion, layar kecil, dan penggunaan
-              khusus keyboard. State-nya eksplisit, jadi perilakunya bisa diprediksi.
+              Aplikasi React dan TypeScript dengan manajemen state yang eksplisit, tata letak responsif,
+              dan dukungan keyboard.
             </p>
-            <div class="cap-tags"><span>React</span><span>TypeScript</span><span>Tailwind</span></div>
+            <div class="cap-tags"><span>React</span><span>TypeScript</span><span>Tailwind CSS</span></div>
           </article>
 
           <article class="cap-card reveal">
             <span class="cap-index">02</span>
-            <h3>Sistem statis</h3>
+            <h3>Situs statis</h3>
             <p>
-              Situs yang dikirim sebagai berkas biasa: tanpa runtime, tanpa permintaan pihak ketiga kecuali
-              yang memang layak, dan build yang bisa dibaca dalam sekali duduk.
+              Situs konten dan bisnis yang dikompilasi menjadi berkas statis dan di-deploy tanpa runtime
+              server, dengan JavaScript sisi klien yang minimal.
             </p>
             <div class="cap-tags"><span>HTML</span><span>CSS</span><span>GitHub Pages</span></div>
           </article>
 
           <article class="cap-card reveal" data-motion="right">
             <span class="cap-index">03</span>
-            <h3>Rekayasa kualitas</h3>
+            <h3>Pengujian dan kualitas</h3>
             <p>
-              State machine, uji unit, dan pemeriksaan aksesibilitas otomatis — supaya perilaku terverifikasi,
-              bukan diasumsikan.
+              Pengujian unit, end-to-end, dan aksesibilitas untuk state machine, logika harga, dan alur
+              pengguna, terintegrasi dengan CI bila relevan.
             </p>
             <div class="cap-tags"><span>Vitest</span><span>Playwright</span><span>axe-core</span></div>
           </article>
@@ -206,11 +184,11 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-id">04 / KARYA</span>
-          <h2 class="scramble">Karya yang terbit.</h2>
+          <span class="section-id">04 / PROYEK</span>
+          <h2 class="scramble">Proyek pilihan.</h2>
           <p>
-            Setiap entri punya tautan publik dan sumber yang bisa dibaca. Setiap studi kasus menyebut apa
-            yang sudah diimplementasikan, apa yang sengaja belum ada, dan cara memeriksanya sendiri.
+            Enam proyek publik dengan kode sumber dan studi kasus teknis. Setiap studi kasus membahas
+            implementasi, arsitektur, pengujian, dan batasan yang diketahui.
           </p>
         </div>
 
@@ -227,11 +205,10 @@
     <section class="section" id="stack">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-id">05 / STACK</span>
-          <h2 class="scramble">Alat yang benar-benar saya pakai.</h2>
+          <span class="section-id">05 / TEKNOLOGI</span>
+          <h2 class="scramble">Teknologi.</h2>
           <p>
-            Hanya alat yang muncul di repositori yang terbit. Kalau tidak ada di karya, tidak ada di daftar
-            ini.
+            Alat dan platform yang digunakan dalam proyek-proyek di atas.
           </p>
         </div>
 
@@ -246,8 +223,8 @@
         <div class="contact-card reveal">
           <div>
             <span class="section-id">06 / KONTAK</span>
-            <h2>Punya sistem yang layak <em>dibangun?</em></h2>
-            <p class="contact-note">Tanpa formulir. Tanpa pelacakan. Tautan biasa saja.</p>
+            <h2>Mari <em>terhubung.</em></h2>
+            <p class="contact-note">Kontak langsung. Tanpa formulir atau pelacakan.</p>
           </div>
           <div class="contact-actions">
             <a class="btn primary" href="mailto:tautauajayang4@gmail.com">EMAIL <span class="arrow" aria-hidden="true">→</span></a>

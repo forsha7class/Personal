@@ -94,29 +94,29 @@
     addLine(t("Available commands:", "Perintah yang tersedia:"));
     addTable([
       ["help", t("show this list", "tampilkan daftar ini")],
-      ["about", t("who is behind DIKA/OS", "siapa di balik DIKA/OS")],
-      ["projects", t("list published builds", "daftar karya yang terbit")],
-      ["stack", t("verified tools and platforms", "alat dan platform terverifikasi")],
-      ["contact", t("approved contact channels", "kanal kontak yang tersedia")],
+      ["about", t("portfolio overview", "ringkasan portofolio")],
+      ["projects", t("list published projects", "daftar proyek yang terbit")],
+      ["stack", t("technologies used", "teknologi yang digunakan")],
+      ["contact", t("contact details", "detail kontak")],
       ["open <slug>", t("open a project case study", "buka studi kasus proyek")],
       ["clear", t("clear the console", "bersihkan konsol")]
     ]);
     addLine("");
     addLine(
-      t("Every command also has a regular link on the page.", "Setiap perintah juga punya tautan biasa di halaman."),
+      t("The same links are available on the page.", "Tautan yang sama tersedia di halaman."),
       "term-line--ok"
     );
   }
 
   function cmdAbout() {
     if (LANG === "id") {
-      addLine("DIKA/OS adalah portofolio kerja Dika — pembangun sistem yang bekerja", "term-line--value");
-      addLine("di titik temu rekayasa perangkat lunak dan hukum.", "term-line--value");
-      addLine("Fokus: rekayasa antarmuka, sistem statis, dan UI yang bisa diuji.");
+      addLine("DIKA/OS adalah portofolio Dika, software engineer yang membangun", "term-line--value");
+      addLine("aplikasi web dan situs statis.", "term-line--value");
+      addLine("Fokus: antarmuka React dan TypeScript, static export, dan pengujian otomatis.");
     } else {
-      addLine("DIKA/OS is the working portfolio of Dika — a systems builder working", "term-line--value");
-      addLine("where software engineering meets law and technology.", "term-line--value");
-      addLine("Focus: interface engineering, static systems, and testable UI.");
+      addLine("DIKA/OS is the portfolio of Dika, a software engineer building", "term-line--value");
+      addLine("web applications and static sites.", "term-line--value");
+      addLine("Focus: React and TypeScript interfaces, static exports, and automated testing.");
     }
     addLine("");
     addLine(t("Read more", "Baca selengkapnya"), null, PREFIX + "/#about");
@@ -124,11 +124,11 @@
 
   function cmdProjects() {
     if (!projects.length) {
-      addLine(t("No published builds yet.", "Belum ada karya yang terbit."), "term-line--err");
+      addLine(t("No published projects yet.", "Belum ada proyek yang terbit."), "term-line--err");
       return;
     }
 
-    addLine(t("Published builds (", "Karya yang terbit (") + projects.length + "):");
+    addLine(t("Published projects (", "Proyek terbit (") + projects.length + "):");
     projects.forEach(function (project, index) {
       var label =
         (index + 1 < 10 ? "0" : "") + (index + 1) + "  " + project.name + " — " +
@@ -136,7 +136,7 @@
       addLine(label + "  " + project.tagline, null, PREFIX + "/projects/" + project.slug + "/");
     });
     addLine("");
-    addLine(t("Open one with: open <slug>", "Buka salah satu dengan: open <slug>"), "term-line--ok");
+    addLine(t("Open a project with: open <slug>", "Buka proyek dengan: open <slug>"), "term-line--ok");
     addLine("Slugs: " + projects.map(function (p) { return p.slug; }).join(", "));
   }
 
@@ -146,7 +146,7 @@
       return;
     }
 
-    addLine(t("Verified stack:", "Stack terverifikasi:"));
+    addLine(t("Technologies:", "Teknologi:"));
     data.stack.forEach(function (group) {
       addLine(group.group + ": " + group.items.join(", "));
     });
@@ -154,13 +154,13 @@
 
   function cmdContact() {
     var site = data.site || {};
-    addLine(t("Approved contact channels:", "Kanal kontak yang tersedia:"));
+    addLine(t("Contact:", "Kontak:"));
     if (site.email) addLine("email     " + site.email, null, "mailto:" + site.email);
     if (site.github) addLine("github    " + site.github, null, site.github);
     if (site.instagram) addLine("instagram " + site.instagram, null, site.instagram);
     addLine("");
     addLine(
-      t("No forms, no tracking — these are plain links.", "Tanpa formulir, tanpa pelacakan — ini tautan biasa."),
+      t("Direct links. No forms or tracking.", "Tautan langsung. Tanpa formulir atau pelacakan."),
       "term-line--ok"
     );
   }
@@ -211,8 +211,8 @@
 
     if (!Object.prototype.hasOwnProperty.call(commands, name)) {
       addLine(
-        t('command not found: "' + name + '" — type "help" for available commands.',
-          'perintah tidak ditemukan: "' + name + '" — ketik "help" untuk daftar perintah.'),
+        t('command not found: "' + name + '". Type "help" for available commands.',
+          'perintah tidak ditemukan: "' + name + '". Ketik "help" untuk daftar perintah.'),
         "term-line--err"
       );
       return;
@@ -283,8 +283,8 @@
   /* ---------- greeting ---------- */
 
   if (!hasGreeted) {
-    addLine(t("DIKA/OS shell — read-only navigation layer.", "Shell DIKA/OS — lapisan navigasi read-only."), "term-line--ok");
-    addLine(t('Type "help" and press Enter. Nothing here touches a server.', 'Ketik "help" lalu Enter. Tidak ada yang menyentuh server di sini.'));
+    addLine(t("DIKA/OS terminal. Read-only navigation interface.", "Terminal DIKA/OS. Antarmuka navigasi read-only."), "term-line--ok");
+    addLine(t('Type "help" to list commands.', 'Ketik "help" untuk melihat daftar perintah.'));
     addLine("");
     hasGreeted = true;
   }

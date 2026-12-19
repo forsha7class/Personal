@@ -3,7 +3,7 @@
     "name": "DIKA/OS",
     "url": "https://dikapersonal.my.id",
     "author": "Dika",
-    "role": "Systems builder",
+    "role": "Software Engineer",
     "email": "tautauajayang4@gmail.com",
     "github": "https://github.com/forsha7class",
     "instagram": "https://instagram.com/kwdkaa"
@@ -45,15 +45,15 @@
     {
       "slug": "buka-ai",
       "name": "Buka AI",
-      "tagline": "Terminal-native AI coding agent — full-screen TUI, real tool use, resumable sessions.",
+      "tagline": "Terminal-based AI coding agent with a full-screen TUI, permissioned tools, and resumable sessions.",
       "category": "Developer tool",
       "status": "live",
       "year": "2026",
       "visibility": "published",
       "featured": true,
-      "summary": "Buka is a terminal-native AI coding agent that reads and edits files, runs commands, searches code and keeps working until the task is done. It runs in your terminal against any OpenAI-compatible endpoint, or natively against Anthropic and Google Gemini — with no provider SDK, no daemon and no database.",
-      "problem": "Coding agents usually tie you to one provider, ship a heavy daemon or SDK, or leave the agent loop unproven. The goal was an agent that lives in the terminal, works with any OpenAI-compatible endpoint, and can be tested end to end.",
-      "solution": "A single Node.js CLI with a full-screen Ink TUI, seven permissioned tools, append-only JSONL session logs and persistent context compaction. Providers are reached directly over HTTP, and a scripted fake provider makes the agent loop deterministic under test.",
+      "summary": "Buka AI is a terminal-based coding agent that reads and edits files, runs shell commands, searches repositories, and continues until a task is complete. It supports OpenAI-compatible endpoints as well as native Anthropic and Google Gemini adapters, with no provider SDK, daemon, or database.",
+      "problem": "Coding agents are often tied to a single provider, require a background daemon or SDK, or lack end-to-end tests for the agent loop. Buka was built as a terminal-first CLI that works with multiple providers and can be verified deterministically.",
+      "solution": "A single Node.js CLI with a full-screen Ink TUI, seven permissioned tools, append-only JSONL session logs, and persistent context compaction. Providers are called directly over HTTP, and a scripted fake provider makes the agent loop deterministic in tests.",
       "features": [
         "Full-screen TUI with its own scrollback, block cursor, keyboard navigation and a split-pane sidebar on terminals 100 columns or wider.",
         "Seven tools with per-tool permissions: read, write, edit, glob, grep, list and bash.",
@@ -64,7 +64,7 @@
         "Exact-match edit tool: ambiguous edits fail with actionable guidance instead of corrupting a file.",
         "One-command install script for macOS and Linux with uninstall support, MIT licensed."
       ],
-      "contribution": "Public repository under Dika's GitHub account — 22 commits by a single author between 25 and 31 October 2026, covering the CLI, TUI, agent loop, provider adapters, seven tools, tests and installer.",
+      "contribution": "Solo project: 22 commits between 25 and 31 October 2026, covering the CLI, TUI, agent loop, provider adapters, tools, tests, and installer.",
       "architecture": "TypeScript on Node.js 22 or newer, with React 19 and Ink 8 for the full-screen terminal interface and Zod for schema validation. The agent loop in src/agent/ orchestrates a tool registry whose seven tools (read, write, edit, glob, grep, list, bash) run behind explicit permission modes. Provider adapters in src/provider/ cover OpenAI-compatible, Anthropic and Google Gemini endpoints, with native SSE decoding and usage accounting. Sessions are append-only JSONL files under ~/.local/share/buka-ai/sessions/, and /compact records a boundary instead of rewriting history. Config is resolved from JSONC, with API keys stored separately in 0600 files.",
       "technologies": [
         "TypeScript",
@@ -97,11 +97,11 @@
       "nextSteps": [],
       "i18n": {
         "id": {
-          "tagline": "Agen coding AI berbasis terminal — TUI layar penuh, pemakaian tool sungguhan, sesi yang bisa dilanjutkan.",
+          "tagline": "Agen coding berbasis terminal dengan TUI layar penuh, tool berizin, dan sesi yang dapat dilanjutkan.",
           "category": "Alat pengembang",
-          "summary": "Buka adalah agen coding AI berbasis terminal yang membaca dan mengubah berkas, menjalankan perintah, mencari kode, dan terus bekerja sampai tugasnya selesai. Ia berjalan di terminal terhadap endpoint apa pun yang kompatibel OpenAI, atau secara native ke Anthropic dan Google Gemini — tanpa SDK provider, daemon, maupun basis data.",
-          "problem": "Agen coding biasanya mengikatmu ke satu provider, membawa daemon atau SDK yang berat, atau membiarkan agent loop-nya belum terbukti. Tujuannya adalah agen yang hidup di terminal, bekerja dengan endpoint kompatibel OpenAI mana pun, dan bisa diuji dari ujung ke ujung.",
-          "solution": "Satu CLI Node.js dengan TUI Ink layar penuh, tujuh tool berizin, log sesi JSONL append-only, dan kompaksi konteks persisten. Provider dihubungi langsung lewat HTTP, dan provider palsu berbasis skrip membuat agent loop deterministik saat diuji.",
+          "summary": "Buka AI adalah agen coding berbasis terminal yang membaca dan mengubah berkas, menjalankan perintah shell, mencari kode, dan terus bekerja hingga tugas selesai. Ia mendukung endpoint kompatibel OpenAI serta adapter native Anthropic dan Google Gemini, tanpa SDK provider, daemon, atau basis data.",
+          "problem": "Agen coding sering terikat pada satu provider, membutuhkan daemon atau SDK latar belakang, atau belum memiliki pengujian end-to-end untuk agent loop. Buka dirancang sebagai CLI terminal-first yang mendukung beberapa provider dan dapat diverifikasi secara deterministik.",
+          "solution": "Satu CLI Node.js dengan TUI Ink layar penuh, tujuh tool berizin, log sesi JSONL append-only, dan kompaksi konteks persisten. Provider dipanggil langsung melalui HTTP, dan provider palsu berbasis skrip membuat agent loop deterministik saat pengujian.",
           "features": [
             "TUI layar penuh dengan scrollback sendiri, block cursor, navigasi keyboard, dan sidebar split-pane pada terminal selebar 100 kolom atau lebih.",
             "Tujuh tool dengan izin per tool: read, write, edit, glob, grep, list, dan bash.",
@@ -112,7 +112,7 @@
             "Tool edit dengan pencocokan persis: edit yang ambigu gagal dengan panduan yang jelas, bukan merusak berkas.",
             "Skrip instalasi satu perintah untuk macOS dan Linux dengan dukungan uninstall; berlisensi MIT."
           ],
-          "contribution": "Repositori publik di akun GitHub Dika — 22 commit oleh satu penulis antara 25 dan 31 Oktober 2026, mencakup CLI, TUI, agent loop, adapter provider, tujuh tool, pengujian, dan installer.",
+          "contribution": "Proyek solo: 22 commit antara 25 dan 31 Oktober 2026, mencakup CLI, TUI, agent loop, adapter provider, tool, pengujian, dan installer.",
           "architecture": "TypeScript di Node.js 22 atau lebih baru, dengan React 19 dan Ink 8 untuk antarmuka terminal layar penuh serta Zod untuk validasi skema. Agent loop di src/agent/ mengorkestrasi registri tool yang tujuh tool-nya (read, write, edit, glob, grep, list, bash) berjalan di balik mode izin eksplisit. Adapter provider di src/provider/ mencakup endpoint kompatibel OpenAI, Anthropic, dan Google Gemini, dengan dekode SSE native dan pencatatan penggunaan. Sesi disimpan sebagai berkas JSONL append-only di ~/.local/share/buka-ai/sessions/, dan /compact mencatat batas alih-alih menulis ulang riwayat. Konfigurasi dibaca dari JSONC, dengan kunci API disimpan terpisah dalam berkas 0600.",
           "evidence": [
             {
@@ -145,20 +145,20 @@
       "year": "2026",
       "visibility": "published",
       "featured": true,
-      "summary": "RIZZY is a static brand presentation paired with a fully simulated ordering flow. A visitor can build an order, review it, and walk through a fake QRIS or USDT payment to a completed state — with no backend, no database and no money moving anywhere.",
-      "problem": "Presenting an ordering experience normally requires a working payment stack. That is expensive to build before the concept itself has been validated, so the demo had to show the full journey without pretending to be a real shop.",
-      "solution": "A browser-only demo that reproduces the ordering journey using an explicit state machine. Payment is simulated and every screen states plainly that no real order or payment occurs.",
+      "summary": "RIZZY is a static brand site paired with a fully simulated ordering flow. Visitors can build an order, review it, and complete a mock QRIS or USDT payment flow. No backend, database, or real payment occurs.",
+      "problem": "An ordering experience usually requires a working payment stack, which is costly to build before validating the concept. The demo needed to present the complete customer journey without behaving like a live shop.",
+      "solution": "A browser-only demo that models the ordering journey with an explicit state machine. Payment is simulated, and every payment screen states that no real order or transaction takes place.",
       "features": [
         "Landing page presenting the RIZZY brand and product concept.",
-        "Order builder: choose a package and quantity.",
+        "Order builder with package and quantity selection.",
         "Checkout summary derived from the selected order.",
         "Simulated QRIS and USDT payment screens, including explicit underpaid and overpaid states.",
-        "Deterministic demo state machine — status never advances on its own and never randomises.",
+        "Deterministic demo state machine: status never advances automatically and never uses random values.",
         "Hash routing (#/, #/order, #/checkout, #/payment) so no server rewrite rules are required.",
-        "Safe empty states: refreshing a deep link loses the in-memory order by design instead of failing.",
-        "A reset control that returns the demo to an idle state."
+        "Safe empty states: refreshing a deep link clears the in-memory order by design instead of failing.",
+        "Reset control that returns the demo to an idle state."
       ],
-      "contribution": "Public repository under Dika's GitHub account with a single-author history of 6 commits. Interface, state machine, pricing logic and demo configuration all live in one codebase.",
+      "contribution": "Solo project: 6 commits. Interface, state machine, pricing logic, and demo configuration are maintained in one repository.",
       "architecture": "React 19 built with Vite. Routing is a small hash router (src/lib/hash-router.ts), which lets the build run on GitHub Pages without rewrite rules. Order state is kept in src/state/OrderContext.tsx and never leaves memory. src/lib/demo-machine.ts is a pure state machine — idle → awaiting → submitted → verified → processing → completed, with underpaid and overpaid branches — while src/lib/pricing.ts owns the totals. Catalog and payment details are configuration in src/config/. There is no backend, database, authentication, payment gateway, analytics or external API.",
       "technologies": [
         "React 19",
@@ -181,42 +181,42 @@
         {
           "src": "/assets/projects/rizzy-landing.webp",
           "alt": "RIZZY landing page shown at 1440 pixels wide",
-          "caption": "Landing page — brand presentation at 1440 px."
+          "caption": "Landing page at 1440 px."
         },
         {
           "src": "/assets/projects/rizzy-payment.webp",
           "alt": "RIZZY simulated payment screen showing a pending QRIS transaction",
-          "caption": "Simulated payment step — clearly marked as a demo."
+          "caption": "Simulated payment step, labelled as a demo."
         }
       ],
       "quality": [
-        "Unit tests cover the demo state machine, pricing, formatting and catalog configuration (23 test cases in source).",
-        "Playwright with axe-core is configured for end-to-end and accessibility checks."
+        "Unit tests cover the demo state machine, pricing, formatting, and catalog configuration (23 test cases in source).",
+        "Playwright and axe-core are configured for end-to-end and accessibility checks."
       ],
       "limitations": [
-        "Demo only — no orders are accepted and no payments are processed.",
-        "No backend, database or persistence; refreshing a deep link intentionally loses the order.",
-        "No authentication, analytics or third-party integration."
+        "Demo only: no orders are accepted and no payments are processed.",
+        "No backend, database, or persistence; refreshing a deep link resets the in-memory order.",
+        "No authentication, analytics, or third-party integrations."
       ],
       "nextSteps": [],
       "i18n": {
         "id": {
           "tagline": "Situs merek dan alur pemesanan simulasi untuk konsep Chicken Katsu dan Es Kelapa.",
           "category": "Pengalaman produk",
-          "summary": "RIZZY adalah presentasi merek statis yang dipadukan dengan alur pemesanan yang sepenuhnya disimulasikan. Pengunjung dapat menyusun pesanan, meninjaunya, lalu melewati pembayaran QRIS atau USDT palsu hingga status selesai — tanpa backend, tanpa basis data, dan tanpa uang yang berpindah.",
-          "problem": "Menampilkan pengalaman pemesanan biasanya butuh stack pembayaran yang berfungsi. Itu mahal untuk dibangun sebelum konsepnya tervalidasi, jadi demo harus menunjukkan seluruh perjalanan tanpa berpura-pura menjadi toko sungguhan.",
-          "solution": "Demo khusus browser yang mereproduksi alur pemesanan memakai state machine eksplisit. Pembayaran disimulasikan dan setiap layar menyatakan dengan jelas bahwa tidak ada pesanan atau pembayaran nyata yang terjadi.",
+          "summary": "RIZZY adalah situs merek statis dengan alur pemesanan yang disimulasikan sepenuhnya. Pengunjung dapat menyusun pesanan, meninjau ringkasan, lalu menyelesaikan simulasi pembayaran QRIS atau USDT. Tidak ada backend, basis data, atau transaksi nyata.",
+          "problem": "Pengalaman pemesanan biasanya membutuhkan stack pembayaran yang berfungsi, yang mahal untuk dibangun sebelum konsep tervalidasi. Demo perlu menampilkan seluruh alur pelanggan tanpa berperilaku seperti toko aktif.",
+          "solution": "Demo berbasis browser yang memodelkan alur pemesanan dengan state machine eksplisit. Pembayaran disimulasikan, dan setiap layar pembayaran menyatakan bahwa tidak ada pesanan atau transaksi nyata yang terjadi.",
           "features": [
             "Halaman landing yang memperkenalkan merek dan konsep produk RIZZY.",
-            "Penyusun pesanan: pilih paket dan jumlah.",
-            "Ringkasan checkout yang diturunkan dari pesanan yang dipilih.",
+            "Penyusun pesanan dengan pilihan paket dan jumlah.",
+            "Ringkasan checkout yang dihitung dari pesanan yang dipilih.",
             "Layar pembayaran QRIS dan USDT simulasi, termasuk status kurang bayar dan lebih bayar yang eksplisit.",
-            "State machine demo yang deterministik — status tidak pernah maju sendiri dan tidak pernah diacak.",
-            "Routing hash (#/, #/order, #/checkout, #/payment) sehingga tidak perlu aturan rewrite server.",
-            "Empty state yang aman: me-refresh deep link kehilangan pesanan di memori secara sengaja, bukan gagal.",
+            "State machine demo yang deterministik: status tidak maju otomatis dan tidak menggunakan nilai acak.",
+            "Routing hash (#/, #/order, #/checkout, #/payment) sehingga tidak memerlukan aturan rewrite server.",
+            "Empty state aman: memuat ulang deep link menghapus pesanan di memori secara sengaja, bukan menampilkan error.",
             "Kontrol reset yang mengembalikan demo ke keadaan idle."
           ],
-          "contribution": "Repositori publik di akun GitHub Dika dengan riwayat satu penulis sebanyak 6 commit. Antarmuka, state machine, logika harga, dan konfigurasi demo semuanya berada dalam satu basis kode.",
+          "contribution": "Proyek solo: 6 commit. Antarmuka, state machine, logika harga, dan konfigurasi demo dikelola dalam satu repositori.",
           "architecture": "React 19 yang dibangun dengan Vite. Routing berupa hash router kecil (src/lib/hash-router.ts), sehingga build bisa berjalan di GitHub Pages tanpa aturan rewrite. State pesanan disimpan di src/state/OrderContext.tsx dan tidak pernah meninggalkan memori. src/lib/demo-machine.ts adalah state machine murni — idle → awaiting → submitted → verified → processing → completed, dengan cabang underpaid dan overpaid — sementara src/lib/pricing.ts mengurus total. Katalog dan detail pembayaran adalah konfigurasi di src/config/. Tidak ada backend, basis data, autentikasi, payment gateway, analytics, atau API eksternal.",
           "evidence": [
             {
@@ -229,21 +229,21 @@
           "figures": [
             {
               "alt": "Halaman landing RIZZY yang ditampilkan pada lebar 1440 piksel",
-              "caption": "Halaman landing — presentasi merek pada 1440 px."
+              "caption": "Halaman landing pada 1440 px."
             },
             {
               "alt": "Layar pembayaran simulasi RIZZY yang menampilkan transaksi QRIS tertunda",
-              "caption": "Langkah pembayaran simulasi — jelas ditandai sebagai demo."
+              "caption": "Langkah pembayaran simulasi, ditandai sebagai demo."
             }
           ],
           "quality": [
-            "Pengujian unit mencakup state machine demo, harga, pemformatan, dan konfigurasi katalog (23 kasus uji di sumber).",
-            "Playwright dengan axe-core dikonfigurasi untuk pengujian end-to-end dan aksesibilitas."
+            "Pengujian unit mencakup state machine demo, logika harga, pemformatan, dan konfigurasi katalog (23 kasus uji di kode sumber).",
+            "Playwright dan axe-core dikonfigurasi untuk pemeriksaan end-to-end dan aksesibilitas."
           ],
           "limitations": [
-            "Hanya demo — tidak ada pesanan yang diterima dan tidak ada pembayaran yang diproses.",
-            "Tanpa backend, basis data, atau persistensi; me-refresh deep link sengaja menghilangkan pesanan.",
-            "Tanpa autentikasi, analytics, atau integrasi pihak ketiga."
+            "Hanya demo: tidak ada pesanan yang diterima dan tidak ada pembayaran yang diproses.",
+            "Tanpa backend, basis data, atau persistensi; memuat ulang deep link mengatur ulang pesanan di memori.",
+            "Tanpa autentikasi, analitik, atau integrasi pihak ketiga."
           ]
         }
       }
@@ -251,21 +251,21 @@
     {
       "slug": "kelapaku",
       "name": "KelapaKu",
-      "tagline": "Single-page brand site explaining how coconuts become four product lines.",
+      "tagline": "Single-page company profile explaining how coconuts are sourced and processed into four product lines.",
       "category": "Brand site",
       "status": "live",
       "year": "2026",
       "visibility": "published",
       "featured": true,
-      "summary": "KelapaKu is a one-page brand site that explains how coconuts sourced from local growers are processed into fresh coconut, peeled coconut, copra and shell charcoal.",
-      "problem": "A commodity business spread across several product lines needs one clear explanation of its supply chain — for buyers, partners and the community around it.",
-      "solution": "A static, single-page site built with the Next.js App Router and exported as plain files, served from GitHub Pages on a custom domain.",
+      "summary": "KelapaKu is a single-page company profile that explains how coconuts from local growers are processed into fresh coconut, peeled coconut, copra, and shell charcoal.",
+      "problem": "A commodity business with several product lines needed one clear explanation of its supply chain for buyers, partners, and the surrounding community.",
+      "solution": "A static single-page site built with the Next.js App Router and exported as static files, deployed to GitHub Pages on a custom domain.",
       "features": [
-        "Single page covering four product lines: fresh coconut, peeled coconut, copra and shell charcoal.",
-        "Static export — the build produces plain files with no server runtime.",
+        "One page covering four product lines: fresh coconut, peeled coconut, copra, and shell charcoal.",
+        "Static export produces plain files with no server runtime.",
         "Deployed on GitHub Pages at kelapaku.my.id."
       ],
-      "contribution": "Public repository under Dika's GitHub account (9 commits), from interface through static export configuration.",
+      "contribution": "Solo project: 9 commits, covering the interface and static export configuration.",
       "architecture": "Next.js 15 with the App Router and output: \"export\", so the production build is a directory of static files rather than a running server. React 19 and Tailwind CSS 4 handle the interface, with Framer Motion for transitions.",
       "technologies": [
         "Next.js 15",
@@ -287,22 +287,22 @@
       "figures": [],
       "quality": [],
       "limitations": [
-        "Static brand page: no ordering, inventory or account system lives in this repository."
+        "Static profile site: ordering, inventory, and account features are not part of this repository."
       ],
       "nextSteps": [],
       "i18n": {
         "id": {
-          "tagline": "Situs merek satu halaman yang menjelaskan bagaimana kelapa diolah menjadi empat lini produk.",
+          "tagline": "Company profile satu halaman yang menjelaskan asal dan pengolahan kelapa menjadi empat lini produk.",
           "category": "Situs merek",
-          "summary": "KelapaKu adalah situs merek satu halaman yang menjelaskan bagaimana kelapa dari petani lokal diolah menjadi kelapa segar, kelapa kupas, kopra, dan arang tempurung.",
-          "problem": "Bisnis komoditas yang tersebar di beberapa lini produk butuh satu penjelasan jelas tentang rantai pasoknya — untuk pembeli, mitra, dan komunitas di sekitarnya.",
-          "solution": "Situs statis satu halaman yang dibangun dengan Next.js App Router dan diekspor menjadi berkas biasa, disajikan dari GitHub Pages di domain kustom.",
+          "summary": "KelapaKu adalah company profile satu halaman yang menjelaskan bagaimana kelapa dari petani lokal diolah menjadi kelapa segar, kelapa kupas, kopra, dan arang tempurung.",
+          "problem": "Bisnis komoditas dengan beberapa lini produk membutuhkan satu penjelasan rantai pasok yang jelas bagi pembeli, mitra, dan komunitas di sekitarnya.",
+          "solution": "Situs statis satu halaman yang dibangun dengan Next.js App Router dan diekspor menjadi berkas statis, lalu di-deploy ke GitHub Pages pada domain kustom.",
           "features": [
             "Satu halaman mencakup empat lini produk: kelapa segar, kelapa kupas, kopra, dan arang tempurung.",
-            "Static export — build menghasilkan berkas biasa tanpa runtime server.",
-            "Diterbitkan di GitHub Pages pada kelapaku.my.id."
+            "Static export menghasilkan berkas biasa tanpa runtime server.",
+            "Di-deploy ke GitHub Pages pada kelapaku.my.id."
           ],
-          "contribution": "Repositori publik di akun GitHub Dika (9 commit), dari antarmuka hingga konfigurasi static export.",
+          "contribution": "Proyek solo: 9 commit, mencakup antarmuka dan konfigurasi static export.",
           "architecture": "Next.js 15 dengan App Router dan output: \"export\", sehingga build produksi berupa direktori berkas statis, bukan server yang berjalan. React 19 dan Tailwind CSS 4 menangani antarmuka, dengan Framer Motion untuk transisi.",
           "evidence": [
             {
@@ -313,7 +313,7 @@
             }
           ],
           "limitations": [
-            "Halaman merek statis: tidak ada sistem pemesanan, inventaris, atau akun di repositori ini."
+            "Situs profil statis: fitur pemesanan, inventaris, dan akun tidak termasuk dalam repositori ini."
           ]
         }
       }
@@ -321,17 +321,17 @@
     {
       "slug": "crystal-bar",
       "name": "Crystal Bar",
-      "tagline": "QR-based table ordering page for a bar in Bali — menu, cart, WhatsApp checkout and QRIS/USDT payment details.",
+      "tagline": "QR-based table ordering page for a bar in Bali, with menu, cart, WhatsApp checkout, and QRIS/USDT payment details.",
       "category": "Ordering system",
       "status": "live",
       "year": "2026",
       "visibility": "published",
       "featured": true,
-      "summary": "Crystal Bar is a static ordering page for the official bar of Bali Crystal College. Guests scan a QR code on their table, browse the menu and Valentine packages, build a cart, choose to pay by QRIS or USDT (TRC20), and send the order to the bar over WhatsApp.",
-      "problem": "A small bar with ten tables needed a cheap ordering flow that works on any phone from a QR code, without running a server or a payment backend — while still showing the table number and order details to staff.",
-      "solution": "One static site with a QR code per table. The cart lives in localStorage, the page reads the table number from the URL, converts USDT prices with a live CoinGecko rate and a fallback rate, and hands the complete order to WhatsApp. No backend, no accounts and no database.",
+      "summary": "Crystal Bar is a static ordering page for the official bar of Bali Crystal College. Guests scan a QR code at their table, browse the menu and Valentine packages, build a cart, choose QRIS or USDT (TRC20), and send the completed order to the bar via WhatsApp.",
+      "problem": "A ten-table bar needed an inexpensive ordering flow that works from any phone via QR code, without a server or payment backend, while still passing the table number and order details to staff.",
+      "solution": "A static site with one QR code per table. The cart is stored in localStorage, the table number is read from the URL, USDT prices are converted using a live CoinGecko rate with an offline fallback, and the completed order is sent to WhatsApp. No backend, accounts, or database.",
       "features": [
-        "Ten printable table QR cards (tables 1–10); each opens the page with the table number pre-filled.",
+        "Ten printable table QR cards (tables 1-10); each opens the page with the table number pre-filled.",
         "Menu and Valentine packages rendered from one data file (js/menu-data.js).",
         "Cart persisted in localStorage and editable before checkout.",
         "QRIS and USDT (TRC20) payment options, with a CoinGecko tether/IDR rate and an offline fallback rate.",
@@ -339,7 +339,7 @@
         "Bilingual interface (Indonesian and English) with the choice stored in the browser.",
         "QR code generator script (tools/make-qr.py) to rebuild the table cards if the site address changes."
       ],
-      "contribution": "Public repository under Dika's GitHub account (9 commits between 29 November and 18 December 2026), covering the page structure, menu data, cart, payment section, bilingual copy and QR tooling.",
+      "contribution": "Solo project: 9 commits between 29 November and 18 December 2026, covering the page structure, menu data, cart, payment section, bilingual copy, and QR tooling.",
       "architecture": "Plain HTML, CSS and JavaScript served directly by GitHub Pages — no build step and no dependencies. index.html hosts six screens (hero, Valentine, menu, room, visit, closing); js/app.js renders the menu and handles the cart and checkout; js/cart.js stores state in localStorage; js/i18n.js holds the Indonesian/English dictionary; js/config.js centralises the WhatsApp number, USDT address, fallback exchange rate and table count; tools/make-qr.py generates the printable table QR sheet. Photos are licensed placeholders from Wikimedia Commons until the bar's own photos are available.",
       "technologies": [
         "HTML",
@@ -370,13 +370,13 @@
       "nextSteps": [],
       "i18n": {
         "id": {
-          "tagline": "Halaman pemesanan berbasis QR per meja untuk bar di Bali — menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.",
+          "tagline": "Halaman pemesanan berbasis QR per meja untuk bar di Bali, lengkap dengan menu, keranjang, checkout WhatsApp, dan detail pembayaran QRIS/USDT.",
           "category": "Sistem pemesanan",
-          "summary": "Crystal Bar adalah halaman pemesanan statis untuk bar resmi Bali Crystal College. Tamu memindai kode QR di meja, melihat menu dan paket Valentine, menyusun keranjang, memilih bayar lewat QRIS atau USDT (TRC20), lalu mengirim pesanan ke bar melalui WhatsApp.",
-          "problem": "Bar kecil dengan sepuluh meja butuh alur pemesanan murah yang bisa dipakai dari ponsel mana pun lewat kode QR, tanpa server atau backend pembayaran — tetapi tetap menampilkan nomor meja dan rincian pesanan ke staf.",
-          "solution": "Satu situs statis dengan kode QR per meja. Keranjang disimpan di localStorage, halaman membaca nomor meja dari URL, mengonversi harga USDT dengan kurs CoinGecko langsung dan kurs cadangan, lalu menyerahkan pesanan lengkap ke WhatsApp. Tanpa backend, akun, maupun basis data.",
+          "summary": "Crystal Bar adalah halaman pemesanan statis untuk bar resmi Bali Crystal College. Tamu memindai kode QR di meja, melihat menu dan paket Valentine, menyusun keranjang, memilih QRIS atau USDT (TRC20), lalu mengirim pesanan lengkap ke bar melalui WhatsApp.",
+          "problem": "Bar dengan sepuluh meja membutuhkan alur pemesanan murah yang dapat diakses dari ponsel mana pun melalui kode QR, tanpa server atau backend pembayaran, sambil tetap meneruskan nomor meja dan rincian pesanan ke staf.",
+          "solution": "Situs statis dengan satu kode QR per meja. Keranjang disimpan di localStorage, nomor meja dibaca dari URL, harga USDT dikonversi menggunakan kurs CoinGecko langsung dengan cadangan offline, dan pesanan lengkap dikirim ke WhatsApp. Tanpa backend, akun, atau basis data.",
           "features": [
-            "Sepuluh kartu QR meja siap cetak (meja 1–10); masing-masing membuka halaman dengan nomor meja terisi.",
+            "Sepuluh kartu QR meja siap cetak (meja 1-10); masing-masing membuka halaman dengan nomor meja terisi.",
             "Menu dan paket Valentine dirender dari satu berkas data (js/menu-data.js).",
             "Keranjang tersimpan di localStorage dan bisa diubah sebelum checkout.",
             "Opsi pembayaran QRIS dan USDT (TRC20), dengan kurs tether/IDR dari CoinGecko dan kurs cadangan saat offline.",
@@ -384,7 +384,7 @@
             "Antarmuka dua bahasa (Indonesia dan Inggris) dengan pilihan disimpan di browser.",
             "Skrip pembuat kode QR (tools/make-qr.py) untuk membuat ulang kartu meja bila alamat situs berubah."
           ],
-          "contribution": "Repositori publik di akun GitHub Dika (9 commit antara 29 November dan 18 Desember 2026), mencakup struktur halaman, data menu, keranjang, bagian pembayaran, teks dua bahasa, dan perkakas QR.",
+          "contribution": "Proyek solo: 9 commit antara 29 November dan 18 Desember 2026, mencakup struktur halaman, data menu, keranjang, bagian pembayaran, teks dua bahasa, dan perkakas QR.",
           "architecture": "HTML, CSS, dan JavaScript murni yang disajikan langsung oleh GitHub Pages — tanpa langkah build dan tanpa dependensi. index.html memuat enam layar (hero, Valentine, menu, ruangan, kunjungi, penutup); js/app.js merender menu serta menangani keranjang dan checkout; js/cart.js menyimpan state di localStorage; js/i18n.js memuat kamus Indonesia/Inggris; js/config.js memusatkan nomor WhatsApp, alamat USDT, kurs cadangan, dan jumlah meja; tools/make-qr.py membuat lembar QR meja siap cetak. Foto adalah pengganti berlisensi dari Wikimedia Commons sampai foto asli bar tersedia.",
           "evidence": [
             {
@@ -406,22 +406,22 @@
     {
       "slug": "forsha-7",
       "name": "FORSHA 7",
-      "tagline": "Class identity page for FORSHA 7, Bali Crystal College — one static file, no build step.",
+      "tagline": "Class profile page for FORSHA 7, Bali Crystal College, built as one data-driven HTML file.",
       "category": "Static site",
       "status": "live",
       "year": "2026",
       "visibility": "published",
       "featured": true,
-      "summary": "A class identity page listing every member with photos and roles, rendered entirely from a single data array inside one HTML file.",
-      "problem": "The page had to show every member consistently — wall, gallery, search and profiles — while staying simple enough for anyone in the class to edit.",
-      "solution": "One index.html and one PEOPLE array. Every section is generated from that array, so a member is a single line of data rather than five copies of markup.",
+      "summary": "A class profile page for FORSHA 7 at Bali Crystal College listing every member with photos and roles, generated at runtime from a single data array in one HTML file.",
+      "problem": "The page needed to display every member consistently across the wall, gallery, search, and profile views while remaining simple enough for any class member to edit.",
+      "solution": "A single index.html with one PEOPLE array. All sections are generated from that array, so each member is defined once instead of duplicated across multiple markup blocks.",
       "features": [
         "Single static HTML file — no framework, no bundler, no build step.",
         "All members defined in one PEOPLE array as the single source of truth.",
         "Class wall, gallery, search, profile and closing formation all render from that array.",
         "GSAP and the Outfit font are vendored locally, so the page makes no third-party requests."
       ],
-      "contribution": "Public repository under Dika's GitHub account (34 commits), including the data-driven rendering and the self-contained asset setup.",
+      "contribution": "Solo project: 34 commits, including the data-driven rendering and self-contained asset setup.",
       "architecture": "A static index.html served directly by GitHub Pages. A PEOPLE array holds one entry per person; the wall, gallery, search, profile view and closing formation are all derived from it at runtime. Vendor assets (GSAP, Outfit) are stored in the repository so the page has no external dependencies.",
       "technologies": [
         "HTML",
@@ -442,23 +442,23 @@
       "figures": [],
       "quality": [],
       "limitations": [
-        "Adding a member means editing the PEOPLE array by hand in the HTML file."
+        "Adding a member requires editing the PEOPLE array manually in the HTML file."
       ],
       "nextSteps": [],
       "i18n": {
         "id": {
-          "tagline": "Halaman identitas kelas FORSHA 7, Bali Crystal College — satu berkas statis, tanpa langkah build.",
+          "tagline": "Halaman profil kelas FORSHA 7, Bali Crystal College, dibangun sebagai satu berkas HTML berbasis data.",
           "category": "Situs statis",
-          "summary": "Halaman identitas kelas yang mendaftar setiap anggota lengkap dengan foto dan peran, dirender sepenuhnya dari satu array data di dalam satu berkas HTML.",
-          "problem": "Halaman harus menampilkan setiap anggota secara konsisten — dinding, galeri, pencarian, dan profil — sekaligus tetap cukup sederhana untuk disunting siapa pun di kelas.",
-          "solution": "Satu index.html dan satu array PEOPLE. Setiap bagian dihasilkan dari array itu, jadi satu anggota cukup satu baris data, bukan lima salinan markup.",
+          "summary": "Halaman profil kelas untuk FORSHA 7 di Bali Crystal College yang menampilkan setiap anggota beserta foto dan peran, dihasilkan saat runtime dari satu array data dalam satu berkas HTML.",
+          "problem": "Halaman perlu menampilkan setiap anggota secara konsisten di dinding, galeri, pencarian, dan tampilan profil, sekaligus tetap mudah disunting oleh anggota kelas.",
+          "solution": "Satu index.html dengan satu array PEOPLE. Semua bagian dihasilkan dari array tersebut, sehingga setiap anggota cukup didefinisikan sekali, bukan diduplikasi di beberapa blok markup.",
           "features": [
             "Satu berkas HTML statis — tanpa framework, tanpa bundler, tanpa langkah build.",
             "Semua anggota didefinisikan dalam satu array PEOPLE sebagai satu-satunya sumber data.",
             "Dinding kelas, galeri, pencarian, profil, dan formasi penutup semuanya dirender dari array tersebut.",
             "GSAP dan font Outfit di-vendor secara lokal, jadi halaman tidak melakukan permintaan pihak ketiga."
           ],
-          "contribution": "Repositori publik di akun GitHub Dika (34 commit), termasuk rendering berbasis data dan penyiapan aset yang mandiri.",
+          "contribution": "Proyek solo: 34 commit, termasuk rendering berbasis data dan penyiapan aset mandiri.",
           "architecture": "index.html statis yang disajikan langsung oleh GitHub Pages. Array PEOPLE menyimpan satu entri per orang; dinding, galeri, pencarian, tampilan profil, dan formasi penutup diturunkan darinya saat runtime. Aset vendor (GSAP, Outfit) disimpan di repositori sehingga halaman tidak punya dependensi eksternal.",
           "evidence": [
             {
@@ -477,15 +477,15 @@
     {
       "slug": "valen",
       "name": "Valen",
-      "tagline": "Single-page Valentine guest experience for Crystal Hotel — welcome, in-room TV guide and transportation requests.",
+      "tagline": "Valentine guest page for Crystal Hotel with an in-room TV guide and transportation request form.",
       "category": "Guest experience",
       "status": "live",
       "year": "2026",
       "visibility": "published",
       "featured": true,
-      "summary": "Valen is a self-contained guest experience page for Crystal Hotel: a warm Valentine welcome, an in-room TV channel guide, and a transportation request form that prepares a booking message for the front office over WhatsApp.",
-      "problem": "Hotel guests needed one phone-friendly page for their in-room stay — a seasonal welcome, the TV channel list, and a clear way to request transport without installing an app or calling the front desk.",
-      "solution": "One self-contained HTML file with inline styles and scripts. The page presents the welcome and TV guide, lists six transportation services, validates the booking form, builds a structured request message and opens WhatsApp (or copies it when the front-desk number is not configured).",
+      "summary": "Valen is a self-contained guest page for Crystal Hotel: a Valentine welcome screen, an in-room TV channel guide, and a transportation request form that prepares a booking message for the front office over WhatsApp.",
+      "problem": "Hotel guests needed one phone-friendly page for their stay: a seasonal welcome, the in-room TV channel list, and a clear way to request transportation without installing an app or calling the front desk.",
+      "solution": "A single self-contained HTML file with inline styles and scripts. The page presents the welcome and TV guide, lists six transportation services, validates the booking form, builds a structured request message, and opens WhatsApp (or copies the message when the front-desk number is not configured).",
       "features": [
         "Single self-contained HTML file — no framework, no bundler, no build step and no third-party requests.",
         "Valentine welcome screen with canvas petal/dust animation and a heart progress interaction.",
@@ -495,7 +495,7 @@
         "Request builder that sends the structured booking message to WhatsApp when the front-desk number is configured, and otherwise offers a copy button.",
         "Graceful clipboard fallback using a temporary textarea when the async clipboard API is unavailable."
       ],
-      "contribution": "Public repository under Dika's GitHub account (5 commits in December 2026), covering the single-file page, styling, animations, TV guide, booking form and request builder.",
+      "contribution": "Solo project: 5 commits in December 2026, covering the single-file page, styling, animations, TV guide, booking form, and request builder.",
       "architecture": "A single index.html with inline CSS and JavaScript, served directly from GitHub Pages. The page is organised into a welcome screen and sections for the TV guide, transportation services and booking request. Form submission is intercepted client-side, validated with the native constraint API, then assembled into a plain-text booking message. A configurable front-desk number decides whether the page opens wa.me or falls back to copying the request; a clipboard fallback covers browsers that block the async clipboard API. No backend or storage is involved.",
       "technologies": [
         "HTML",
@@ -520,16 +520,16 @@
         "No backend: the booking request is not confirmed until the hotel replies on WhatsApp.",
         "Direct WhatsApp booking depends on the front-desk number being configured; otherwise guests copy the request manually.",
         "TV channel list and transportation details are static content edited in the HTML file.",
-        "No automated tests; checks are manual."
+        "No automated tests; verification is manual."
       ],
       "nextSteps": [],
       "i18n": {
         "id": {
-          "tagline": "Halaman pengalaman tamu Valentine satu halaman untuk Crystal Hotel — sambutan, panduan TV kamar, dan permintaan transportasi.",
+          "tagline": "Halaman tamu Valentine untuk Crystal Hotel dengan panduan TV kamar dan formulir permintaan transportasi.",
           "category": "Pengalaman tamu",
-          "summary": "Valen adalah halaman pengalaman tamu mandiri untuk Crystal Hotel: sambutan Valentine yang hangat, panduan channel TV di kamar, dan formulir permintaan transportasi yang menyiapkan pesan pemesanan untuk front office lewat WhatsApp.",
-          "problem": "Tamu hotel butuh satu halaman ramah ponsel untuk masa inap mereka — sambutan musiman, daftar channel TV, dan cara jelas meminta transportasi tanpa memasang aplikasi atau menelepon front desk.",
-          "solution": "Satu berkas HTML mandiri dengan gaya dan skrip inline. Halaman menampilkan sambutan dan panduan TV, mendaftar enam layanan transportasi, memvalidasi formulir pemesanan, menyusun pesan permintaan terstruktur, lalu membuka WhatsApp (atau menyalinnya bila nomor front desk belum dikonfigurasi).",
+          "summary": "Valen adalah halaman tamu mandiri untuk Crystal Hotel: sambutan Valentine, panduan channel TV di kamar, dan formulir permintaan transportasi yang menyiapkan pesan pemesanan untuk front office melalui WhatsApp.",
+          "problem": "Tamu hotel membutuhkan satu halaman ramah ponsel untuk masa inap: sambutan musiman, daftar channel TV kamar, dan cara jelas untuk meminta transportasi tanpa memasang aplikasi atau menelepon front desk.",
+          "solution": "Satu berkas HTML mandiri dengan gaya dan skrip inline. Halaman menampilkan sambutan dan panduan TV, mendaftar enam layanan transportasi, memvalidasi formulir pemesanan, menyusun pesan permintaan terstruktur, lalu membuka WhatsApp (atau menyalin pesan bila nomor front desk belum dikonfigurasi).",
           "features": [
             "Satu berkas HTML mandiri — tanpa framework, tanpa bundler, tanpa langkah build, dan tanpa permintaan pihak ketiga.",
             "Layar sambutan Valentine dengan animasi kelopak/debu canvas dan interaksi progres hati.",
@@ -539,7 +539,7 @@
             "Penyusun permintaan yang mengirim pesan pemesanan terstruktur ke WhatsApp bila nomor front desk dikonfigurasi, dan bila tidak menawarkan tombol salin.",
             "Fallback clipboard yang baik dengan textarea sementara saat API clipboard async tidak tersedia."
           ],
-          "contribution": "Repositori publik di akun GitHub Dika (5 commit pada Desember 2026), mencakup halaman satu berkas, gaya, animasi, panduan TV, formulir pemesanan, dan penyusun permintaan.",
+          "contribution": "Proyek solo: 5 commit pada Desember 2026, mencakup halaman satu berkas, gaya, animasi, panduan TV, formulir pemesanan, dan penyusun permintaan.",
           "architecture": "Satu index.html dengan CSS dan JavaScript inline, disajikan langsung dari GitHub Pages. Halaman terbagi menjadi layar sambutan serta bagian panduan TV, layanan transportasi, dan permintaan pemesanan. Submit formulir dicegat di sisi klien, divalidasi dengan API constraint bawaan, lalu disusun menjadi pesan pemesanan teks biasa. Nomor front desk yang bisa dikonfigurasi menentukan apakah halaman membuka wa.me atau beralih ke menyalin permintaan; fallback clipboard menangani browser yang memblokir API clipboard async. Tidak ada backend atau penyimpanan.",
           "evidence": [
             {
@@ -553,7 +553,7 @@
             "Tanpa backend: permintaan pemesanan belum terkonfirmasi sampai hotel membalas lewat WhatsApp.",
             "Pemesanan langsung via WhatsApp bergantung pada nomor front desk yang dikonfigurasi; bila tidak, tamu menyalin permintaan secara manual.",
             "Daftar channel TV dan detail transportasi adalah konten statis yang disunting di berkas HTML.",
-            "Tidak ada uji otomatis; pemeriksaan dilakukan manual."
+            "Tidak ada pengujian otomatis; verifikasi dilakukan manual."
           ]
         }
       }

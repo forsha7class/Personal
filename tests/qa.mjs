@@ -172,7 +172,7 @@ await check("no external font requests", async () => {
 });
 
 /* ------------------------------------------------------------------ */
-/* adaptive 3D hero                                                    */
+/* hero artwork                                                        */
 /* ------------------------------------------------------------------ */
 
 await check("no third-party script or style requests", async () => {
@@ -187,47 +187,49 @@ await check("no third-party script or style requests", async () => {
   return "everything self-hosted";
 });
 
-await check("hero declares a render mode", async () => {
-  const html = documents.get("/") || "";
-  const match = html.match(/class="hero-art"[^>]*data-render="([a-z]+)"/);
-  assert(match, "hero-art has no data-render attribute");
-  assert(["poster", "lite", "full", "still"].includes(match[1]), `unknown render mode "${match[1]}"`);
-  return match[1];
+await check("hero uses the Themis image without a 3D runtime", async () => {
+  for (const path of ["/", "/id/"]) {
+    const html = documents.get(path) || "";
+    assert(html.includes('class="hero-poster"'), `${path}: missing hero poster`);
+    assert(!/<model-viewer/i.test(html), `${path}: model-viewer markup still present`);
+    assert(!/viewer\.js/.test(html), `${path}: viewer.js still loaded`);
+    assert(!/assets\/3d\//.test(html), `${path}: 3D asset still referenced`);
+    assert(/class="art-ring"/.test(html) && /class="art-beam"/.test(html), `${path}: hero motion layers missing`);
+  }
+  return "image only + motion layers";
 });
 
-await check("3D hero assets are served within budget", async () => {
-  const glb = await fetch(`${BASE}/assets/3d/themis.glb`);
-  assert(glb.status === 200, `GLB status ${glb.status}`);
-  const glbSize = (await glb.arrayBuffer()).byteLength;
-  assert(glbSize < 500 * 1024, `GLB is ${(glbSize / 1024).toFixed(0)} KB, over budget`);
-
-  const viewer = await fetch(`${BASE}/assets/vendor/model-viewer.min.js`);
-  assert(viewer.status === 200, `model-viewer status ${viewer.status}`);
-  const viewerSize = (await viewer.arrayBuffer()).byteLength;
-  assert(viewerSize < 1.2 * 1024 * 1024, `model-viewer is ${(viewerSize / 1048576).toFixed(2)} MB, over budget`);
-
+await check("hero artwork assets are served within budget", async () => {
   const poster = await fetch(`${BASE}/assets/themis-hero.webp`);
   assert(poster.status === 200, `poster status ${poster.status}`);
   const posterSize = (await poster.arrayBuffer()).byteLength;
   assert(posterSize < 260 * 1024, `poster is ${(posterSize / 1024).toFixed(0)} KB, over budget`);
 
+  const variants = [];
   for (const variant of ["/assets/themis-hero-640.webp", "/assets/themis-hero-768.webp"]) {
     const res = await fetch(`${BASE}${variant}`);
     assert(res.status === 200, `${variant} status ${res.status}`);
+    const size = (await res.arrayBuffer()).byteLength;
+    assert(size < 180 * 1024, `${variant} is ${(size / 1024).toFixed(0)} KB, over budget`);
+    variants.push(`${(size / 1024).toFixed(0)} KB`);
   }
 
-  return `glb ${(glbSize / 1024).toFixed(0)} KB · viewer ${(viewerSize / 1024).toFixed(0)} KB · poster ${(posterSize / 1024).toFixed(0)} KB`;
+  for (const asset of ["/css/lang.css", "/js/lang.js", "/js/motion.js"]) {
+    const res = await fetch(`${BASE}${asset}`);
+    assert(res.status === 200, `${asset} status ${res.status}`);
+  }
+
+  return `poster ${(posterSize / 1024).toFixed(0)} KB · variants ${variants.join(" / ")}`;
 });
 
-await check("hero uses Themis artwork and model", async () => {
+await check("hero uses Themis artwork", async () => {
   for (const path of ["/", "/id/"]) {
     const html = documents.get(path) || "";
     assert(html.includes("/assets/themis-hero.webp"), `${path}: missing Themis poster`);
     assert(html.includes("/assets/themis-hero-640.webp 640w"), `${path}: missing responsive poster`);
-    assert(html.includes("/assets/3d/themis.glb"), `${path}: missing Themis 3D model`);
     assert(!/lex-01/i.test(html), `${path}: old Lex artwork still referenced`);
   }
-  return "Themis poster + GLB";
+  return "Themis responsive artwork";
 });
 
 /* ------------------------------------------------------------------ */
@@ -280,10 +282,10 @@ await check("sitemap only lists published pages", async () => {
 
 await check("Indonesian pages carry translated content", async () => {
   const home = documents.get("/id/") || "";
-  assert(home.includes("Saya membangun sistem"), "Indonesian hero heading missing");
-  assert(home.includes("Karya yang terbit"), "Indonesian projects heading missing");
+  assert(home.includes("aplikasi web yang andal"), "Indonesian hero heading missing");
+  assert(home.includes("Proyek pilihan"), "Indonesian projects heading missing");
   const study = documents.get("/id/projects/buka-ai/") || "";
-  assert(study.includes("Yang sudah diimplementasikan"), "Indonesian case-study section missing");
+  assert(study.includes("Implementasi"), "Indonesian case-study section missing");
   const projects = documents.get("/id/projects/") || "";
   assert(projects.includes("Beranda"), "Indonesian breadcrumb missing");
   return "translated";
@@ -397,12 +399,11 @@ if (!playwright) {
       const heading = document.querySelector("h1");
       const opacity = heading ? getComputedStyle(heading).opacity : "0";
       const poster = document.querySelector(".hero-poster");
-      const model = document.querySelector("model-viewer");
       return {
         text: heading ? heading.textContent.trim().slice(0, 20) : "",
         opacity,
         poster: poster ? getComputedStyle(poster).display : null,
-        model: model ? getComputedStyle(model).display : null
+        model: Boolean(document.querySelector("model-viewer"))
       };
     });
 
@@ -410,7 +411,7 @@ if (!playwright) {
     assert(visible.text.length > 0, "h1 missing without JS");
     assert(Number(visible.opacity) === 1, `h1 opacity is ${visible.opacity}`);
     assert(visible.poster !== "none", "hero poster is hidden without JavaScript");
-    assert(visible.model === "none", "model-viewer is shown without JavaScript");
+    assert(visible.model === false, "model-viewer markup exists without JavaScript");
     return visible.text;
   });
 
@@ -429,28 +430,59 @@ if (!playwright) {
     return "all visible";
   });
 
-  /* the adaptive 3D hero must never animate under reduced motion */
-  await check("reduced motion keeps the 3D hero on its poster", async () => {
+  /* hero motion runs by default and stops under reduced motion */
+  await check("hero animations run by default", async () => {
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForTimeout(700);
+
+    const state = await page.evaluate(() => {
+      const poster = document.querySelector(".hero-poster");
+      const ring = document.querySelector(".art-ring");
+      const beam = document.querySelector(".art-beam");
+      const accent = document.querySelector(".hero h1 .line--accent");
+      return {
+        poster: poster ? getComputedStyle(poster).animationName : "",
+        ring: ring ? getComputedStyle(ring).animationName : "",
+        beam: beam ? getComputedStyle(beam).animationName : "",
+        accent: accent ? getComputedStyle(accent).animationName : "",
+        posterVisible: poster ? getComputedStyle(poster).display !== "none" : false
+      };
+    });
+
+    await context.close();
+    assert(state.posterVisible, "hero image is not visible");
+    assert(state.poster.includes("ken-burns"), `poster animation is "${state.poster}"`);
+    assert(state.ring.includes("ring-spin"), `ring animation is "${state.ring}"`);
+    assert(state.beam.includes("art-beam"), `beam animation is "${state.beam}"`);
+    assert(state.accent.includes("text-sheen"), `headline animation is "${state.accent}"`);
+    return "drift, ring, beam, headline sheen";
+  });
+
+  await check("reduced motion keeps the hero image static", async () => {
     const context = await contextWithPref({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
     await page.waitForTimeout(500);
 
     const state = await page.evaluate(() => {
-      const art = document.querySelector(".hero-art");
       const poster = document.querySelector(".hero-poster");
+      const ring = document.querySelector(".art-ring");
+      const beam = document.querySelector(".art-beam");
       return {
-        mode: art ? art.getAttribute("data-render") : null,
-        label: document.querySelector("[data-probe-text]")?.textContent?.trim() || "",
-        poster: poster ? getComputedStyle(poster).display : null
+        posterDisplay: poster ? getComputedStyle(poster).display : null,
+        posterAnimation: poster ? getComputedStyle(poster).animationName : null,
+        ringDisplay: ring ? getComputedStyle(ring).display : null,
+        beamDisplay: beam ? getComputedStyle(beam).display : null
       };
     });
 
     await context.close();
-    assert(state.mode === "poster", `expected poster mode, got ${state.mode}`);
-    assert(state.poster !== "none", "poster is hidden under reduced motion");
-    assert(!/PROBE/.test(state.label), `scanner still probing: "${state.label}"`);
-    return state.label || "poster";
+    assert(state.posterDisplay !== "none", "hero image is hidden under reduced motion");
+    assert(state.posterAnimation === "none", `hero image still animating: ${state.posterAnimation}`);
+    assert(state.ringDisplay === "none" && state.beamDisplay === "none", "hero motion layers still visible");
+    return "static image";
   });
 
   /* keyboard access */
