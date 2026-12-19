@@ -323,7 +323,7 @@ function header(active, lang, path) {
         ${items}
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href="${switchHref}" lang="${t.langSwitch.lang}" hreflang="${t.langSwitch.hreflang}" aria-label="${esc(t.langSwitch.aria)}">${t.langSwitch.label}</a>
+      <a class="lang-switch" href="${switchHref}" data-lang="${lang === "en" ? "id" : "en"}" lang="${t.langSwitch.lang}" hreflang="${t.langSwitch.hreflang}" aria-label="${esc(t.langSwitch.aria)}">${t.langSwitch.label}</a>
       <a class="btn ghost header-cta" href="${withLang(lang, "/#terminal")}">${t.terminalCta} <kbd>⌘K</kbd></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="${openLabel}" aria-expanded="false" aria-controls="siteNav">
         <span></span><span></span><span></span>
@@ -354,6 +354,43 @@ function footer(lang) {
 </footer>`;
 }
 
+function langModal(path) {
+  if (path === "/404.html") return "";
+  const idHref = `/id${path}`;
+  const enHref = path;
+
+  return `<div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-describedby="langModalDesc" hidden>
+  <div class="lang-modal-card" tabindex="-1">
+    <button class="lang-modal-close" type="button" aria-label="Tutup / Close">×</button>
+    <span class="lang-modal-kicker">DIKA/OS · BAHASA / LANGUAGE</span>
+    <h2 class="lang-modal-title" id="langModalTitle">
+      <span lang="id">Pilih bahasa untuk melanjutkan</span>
+      <span lang="en">Choose a language to continue</span>
+    </h2>
+    <p class="lang-modal-desc" id="langModalDesc">
+      <span lang="id">Situs ini tersedia dalam Bahasa Indonesia dan English. Pilihanmu akan diingat di perangkat ini.</span>
+      <span lang="en">This site is available in Bahasa Indonesia and English. Your choice will be remembered on this device.</span>
+    </p>
+    <div class="lang-modal-options">
+      <a class="lang-option" href="${esc(idHref)}" data-lang="id" lang="id">
+        <span>
+          <strong>Bahasa Indonesia</strong>
+          <small>Lanjutkan dalam Bahasa Indonesia</small>
+        </span>
+        <span class="lang-option-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lang-option" href="${esc(enHref)}" data-lang="en" lang="en">
+        <span>
+          <strong>English</strong>
+          <small>Continue in English</small>
+        </span>
+        <span class="lang-option-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</div>`;
+}
+
 function page({ lang = "en", path, title, description, body, active, ogType = "website", extraHead = "" }) {
   const t = UI[lang];
   const prefix = langPrefix(lang);
@@ -380,6 +417,7 @@ function page({ lang = "en", path, title, description, body, active, ogType = "w
     skip: esc(t.skip),
     header: header(active, lang, path),
     footer: footer(lang),
+    langModal: langModal(path),
     body,
     extraHead
   };

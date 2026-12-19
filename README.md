@@ -26,14 +26,18 @@ id/                       generated Indonesian mirror (built, never edited)
 css/tokens.css            colour, type, spacing, motion tokens
 css/style.css             layout and components
 css/nav.css               mobile navigation
+css/lang.css              first-visit language chooser
 css/motion.css            animation layer (view transitions, reveal, effects)
 css/view-transitions.css  generated: view-transition-name per project
 js/app.js                 navigation and scroll reveal
+js/lang.js                first-visit bilingual language chooser
 js/motion.js              pointer effects, canvas dust, text scramble
 js/terminal.js            terminal command interpreter
 js/viewer.js              adaptive 3D hero — device scanner and camera choreography
 assets/                   fonts, images, favicon, OG card
-assets/3d/lex-01.glb      hero model (Poly Haven marble bust 01, CC0)
+assets/themis-hero.webp   hero artwork, 1024w (plus 640w / 768w variants)
+assets/3d/themis.glb      lightweight hero statue (generated from tools/themis.sculta with Sculta, GPL-3.0)
+tools/themis.sculta       procedural Sculta-Pipe source for the Themis model
 assets/vendor/            self-hosted model-viewer build
 tools/og.html             source for assets/og.jpg
 tests/qa.mjs              route, metadata, link, safety and browser checks

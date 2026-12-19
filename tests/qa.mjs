@@ -196,22 +196,38 @@ await check("hero declares a render mode", async () => {
 });
 
 await check("3D hero assets are served within budget", async () => {
-  const glb = await fetch(`${BASE}/assets/3d/lex-01.glb`);
+  const glb = await fetch(`${BASE}/assets/3d/themis.glb`);
   assert(glb.status === 200, `GLB status ${glb.status}`);
   const glbSize = (await glb.arrayBuffer()).byteLength;
-  assert(glbSize < 1.2 * 1024 * 1024, `GLB is ${(glbSize / 1048576).toFixed(2)} MB, over budget`);
+  assert(glbSize < 500 * 1024, `GLB is ${(glbSize / 1024).toFixed(0)} KB, over budget`);
 
   const viewer = await fetch(`${BASE}/assets/vendor/model-viewer.min.js`);
   assert(viewer.status === 200, `model-viewer status ${viewer.status}`);
   const viewerSize = (await viewer.arrayBuffer()).byteLength;
   assert(viewerSize < 1.2 * 1024 * 1024, `model-viewer is ${(viewerSize / 1048576).toFixed(2)} MB, over budget`);
 
-  const poster = await fetch(`${BASE}/assets/lex-01-poster.webp`);
+  const poster = await fetch(`${BASE}/assets/themis-hero.webp`);
   assert(poster.status === 200, `poster status ${poster.status}`);
   const posterSize = (await poster.arrayBuffer()).byteLength;
-  assert(posterSize < 120 * 1024, `poster is ${(posterSize / 1024).toFixed(0)} KB, over budget`);
+  assert(posterSize < 260 * 1024, `poster is ${(posterSize / 1024).toFixed(0)} KB, over budget`);
+
+  for (const variant of ["/assets/themis-hero-640.webp", "/assets/themis-hero-768.webp"]) {
+    const res = await fetch(`${BASE}${variant}`);
+    assert(res.status === 200, `${variant} status ${res.status}`);
+  }
 
   return `glb ${(glbSize / 1024).toFixed(0)} KB · viewer ${(viewerSize / 1024).toFixed(0)} KB · poster ${(posterSize / 1024).toFixed(0)} KB`;
+});
+
+await check("hero uses Themis artwork and model", async () => {
+  for (const path of ["/", "/id/"]) {
+    const html = documents.get(path) || "";
+    assert(html.includes("/assets/themis-hero.webp"), `${path}: missing Themis poster`);
+    assert(html.includes("/assets/themis-hero-640.webp 640w"), `${path}: missing responsive poster`);
+    assert(html.includes("/assets/3d/themis.glb"), `${path}: missing Themis 3D model`);
+    assert(!/lex-01/i.test(html), `${path}: old Lex artwork still referenced`);
+  }
+  return "Themis poster + GLB";
 });
 
 /* ------------------------------------------------------------------ */
@@ -318,6 +334,18 @@ if (!playwright) {
     args: ["--no-sandbox", "--disable-dev-shm-usage"]
   });
 
+  async function contextWithPref(options = {}, lang = "en") {
+    const context = await browser.newContext(options);
+    await context.addInitScript((value) => {
+      try {
+        if (!localStorage.getItem("dika.lang")) localStorage.setItem("dika.lang", value);
+      } catch (error) {
+        /* storage unavailable */
+      }
+    }, lang);
+    return context;
+  }
+
   const viewports = [
     { width: 360, height: 800 },
     { width: 768, height: 1024 },
@@ -329,7 +357,7 @@ if (!playwright) {
   /* responsive: no horizontal overflow, no console errors */
   for (const viewport of viewports) {
     await check(`no overflow at ${viewport.width}px`, async () => {
-      const context = await browser.newContext({ viewport });
+      const context = await contextWithPref({ viewport });
       const page = await context.newPage();
       const errors = [];
 
@@ -361,7 +389,7 @@ if (!playwright) {
 
   /* no-JS rendering */
   await check("content is readable without JavaScript", async () => {
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
 
@@ -388,7 +416,7 @@ if (!playwright) {
 
   /* reduced motion */
   await check("reduced motion keeps content visible", async () => {
-    const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
 
@@ -403,7 +431,7 @@ if (!playwright) {
 
   /* the adaptive 3D hero must never animate under reduced motion */
   await check("reduced motion keeps the 3D hero on its poster", async () => {
-    const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
     await page.waitForTimeout(500);
@@ -427,7 +455,7 @@ if (!playwright) {
 
   /* keyboard access */
   await check("keyboard reaches navigation and terminal", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
 
@@ -451,7 +479,7 @@ if (!playwright) {
 
   /* terminal safety and navigation */
   await check("terminal rejects unknown commands", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
 
@@ -470,7 +498,7 @@ if (!playwright) {
   });
 
   await check("terminal opens a published project", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
 
@@ -483,7 +511,7 @@ if (!playwright) {
   });
 
   await check("Indonesian terminal opens the localized case study", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/id/", { waitUntil: "load" });
 
@@ -502,7 +530,7 @@ if (!playwright) {
   });
 
   await check("clicking a project card opens its case study", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(BASE + "/", { waitUntil: "load" });
 
@@ -521,9 +549,104 @@ if (!playwright) {
     return page.url();
   });
 
+  /* first-visit language chooser */
+  await check("first visit opens the bilingual language chooser", async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForSelector("#langModal.is-open", { timeout: 2000 });
+
+    const state = await page.evaluate(() => {
+      const modal = document.getElementById("langModal");
+      const idSpan = modal.querySelector(".lang-modal-title span[lang='id']");
+      const enSpan = modal.querySelector(".lang-modal-title span[lang='en']");
+      const idBox = idSpan.getBoundingClientRect();
+      const enBox = enSpan.getBoundingClientRect();
+      return {
+        role: modal.getAttribute("role"),
+        ariaModal: modal.getAttribute("aria-modal"),
+        idText: idSpan.textContent.trim(),
+        enText: enSpan.textContent.trim(),
+        idTop: idBox.top,
+        enTop: enBox.top,
+        focusedInModal: modal.contains(document.activeElement),
+        options: [...modal.querySelectorAll(".lang-option")].map((a) => ({
+          lang: a.getAttribute("data-lang"),
+          href: a.getAttribute("href")
+        }))
+      };
+    });
+
+    await context.close();
+    assert(state.role === "dialog" && state.ariaModal === "true", "modal is not an aria dialog");
+    assert(state.idText.length > 0 && state.enText.length > 0, "question is not bilingual");
+    assert(state.idTop < state.enTop, "Indonesian question is not above the English one");
+    assert(state.focusedInModal, "focus did not move into the language chooser");
+    assert(
+      state.options.length === 2 &&
+        state.options[0].lang === "id" &&
+        state.options[0].href === "/id/" &&
+        state.options[1].lang === "en" &&
+        state.options[1].href === "/",
+      `unexpected options: ${JSON.stringify(state.options)}`
+    );
+    return `${state.idText} / ${state.enText}`;
+  });
+
+  await check("choosing Indonesian remembers the language", async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForSelector("#langModal.is-open", { timeout: 2000 });
+    await page.click('.lang-option[data-lang="id"]');
+    await page.waitForURL("**/id/", { timeout: 5000 });
+    const stored = await page.evaluate(() => localStorage.getItem("dika.lang"));
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(350);
+    const hidden = await page.evaluate(() => document.getElementById("langModal").hidden);
+
+    await context.close();
+    assert(stored === "id", `stored language is ${stored}`);
+    assert(hidden === true, "chooser reappeared after a choice was saved");
+    return "stored id, dialog not shown again";
+  });
+
+  await check("Escape dismisses the chooser in the current language", async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForSelector("#langModal.is-open", { timeout: 2000 });
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(350);
+    const state = await page.evaluate(() => ({
+      hidden: document.getElementById("langModal").hidden,
+      stored: localStorage.getItem("dika.lang")
+    }));
+
+    await context.close();
+    assert(state.hidden === true, "chooser stayed open after Escape");
+    assert(state.stored === "en", `current language was not remembered (${state.stored})`);
+    return "dismissed as en";
+  });
+
+  await check("header language switch remembers the new preference", async () => {
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } }, "en");
+    const page = await context.newPage();
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForTimeout(250);
+    assert(await page.evaluate(() => document.getElementById("langModal").hidden), "chooser shown for returning visitor");
+    await page.click(".lang-switch");
+    await page.waitForURL("**/id/", { timeout: 5000 });
+    const stored = await page.evaluate(() => localStorage.getItem("dika.lang"));
+
+    await context.close();
+    assert(stored === "id", `stored language is ${stored}`);
+    return "stored id";
+  });
+
   /* 404 page */
   await check("404 page renders with a way back", async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await contextWithPref({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     const response = await page.goto(BASE + "/404.html", { waitUntil: "load" });
     const status = response ? response.status() : 0;

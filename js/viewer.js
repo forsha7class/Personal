@@ -37,7 +37,7 @@
   var lastWrite = 0;
   var scrollT = 0;
   var t0 = 0;
-  var base = { theta: 24, phi: 76, radius: 1.05, targetY: 0.27 };
+  var base = { theta: 14, phi: 80, radius: 5.2, targetX: 0.17, targetY: 1.13 };
   var pointer = { t: 0, p: 0, tt: 0, pt: 0 };
   var inputsReady = false;
 
@@ -194,9 +194,10 @@
       var orbit = model.getCameraOrbit();
       base.theta = clamp(orbit.theta * RAD, -70, 80);
       base.phi = clamp(orbit.phi * RAD, 64, 90);
-      base.radius = clamp(orbit.radius, 0.8, 1.6);
+      base.radius = clamp(orbit.radius, 2.4, 6.5);
       var target = model.getCameraTarget();
-      base.targetY = target.y;
+      base.targetX = clamp(target.x, -0.4, 0.4);
+      base.targetY = clamp(target.y, 0.8, 1.5);
     } catch (error) {
       /* keep the defaults */
     }
@@ -232,18 +233,18 @@
     var pointerPhi = mode === "full" ? pointer.p : 0;
     var scrollTheta = mode === "full" ? -10 * scrollT : 0;
     var scrollPhi = mode === "full" ? 8 * scrollT : 0;
-    var scrollRadius = mode === "full" ? 0.12 * scrollT : 0;
+    var scrollRadius = mode === "full" ? base.radius * 0.035 * scrollT : 0;
 
     var theta = base.theta + (-25 + swayTheta * enter) * (1 - enter) + swayTheta * enter;
     var phi = base.phi + (-6 + swayPhi * enter) * (1 - enter) + swayPhi * enter;
-    var radius = base.radius + 1.35 * (1 - enter) + base.radius * swayRadius * enter;
+    var radius = base.radius + base.radius * 0.35 * (1 - enter) + base.radius * swayRadius * enter;
 
     theta += pointerTheta + scrollTheta;
     phi += pointerPhi + scrollPhi;
     radius += scrollRadius;
 
     model.cameraOrbit = theta.toFixed(2) + "deg " + phi.toFixed(2) + "deg " + radius.toFixed(3) + "m";
-    model.cameraTarget = "0m " + (base.targetY + floatY * enter).toFixed(4) + "m 0m";
+    model.cameraTarget = base.targetX.toFixed(3) + "m " + (base.targetY + floatY * enter).toFixed(4) + "m 0m";
   }
 
   function canRun() {
